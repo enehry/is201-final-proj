@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | AI Content Moderation Ethics Simulator (IS 201)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="up-accent-strip" aria-hidden="true">
+    <div class="maroon"></div>
+    <div class="green"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="./index.html">
+        <span class="brand-mark">IS 201</span>
+        <span class="brand-text">
+          <span class="brand-title">Content Moderation Ethics Simulator</span>
+          <span class="brand-sub">University of the Philippines, Computer Ethics</span>
+        </span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="site-nav">
+          <li><a href="./index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="./simulator.html">Simulator</a></li>
+          <li><a href="./model.html">How the Model Works</a></li>
+          <li><a href="./references.html">References &amp; Info</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container meta-grid">
+        <div>
+          <h1>Modeling Ethical Trade-Offs in AI Content Moderation</h1>
+          <p class="lead">
+            A deterministic rule-based simulator for IS 201 (Scenario 10: Content Moderation). It tests how six platform decisions on AI thresholds, Philippine language coverage, human review, transparency, behavioral profiling, and model compute shift equity, governance, safety, rights, labor, and energy costs.
+          </p>
+          <div class="btn-row">
+            <a href="./simulator.html" class="btn btn-primary">Launch Simulator</a>
+            <a href="./model.html" class="btn">Inspect Rules &amp; Evidence</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Group Information">
+          <div class="panel-header">
+            <h2 class="panel-title">Project Team</h2>
+            <span class="panel-meta">[Group Name Placeholder]</span>
+          </div>
+          <p class="muted-note">
+            IS 201: Computer Ethics, First Semester, AY 2026–2027<br>
+            <strong>Faculty-in-Charge:</strong> Dr. Reinald Adrian Pugoy<br>
+            Faculty of Information and Communication Studies (FICS), UPOU
+          </p>
+          <ul class="member-list">
+            <li><strong>[Member 1 Full Name]</strong><span class="muted-note">[Role Placeholder]</span></li>
+            <li><strong>[Member 2 Full Name]</strong><span class="muted-note">[Role Placeholder]</span></li>
+            <li><strong>[Member 3 Full Name]</strong><span class="muted-note">[Role Placeholder]</span></li>
+            <li><strong>[Member 4 Full Name]</strong><span class="muted-note">[Role Placeholder]</span></li>
+            <li><strong>[Member 5 Full Name]</strong><span class="muted-note">[Role Placeholder]</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Philippine and Southeast Asian Context</h2>
+          <p>
+            Social media platforms operating in the Philippines and Southeast Asia rely on automated AI classifiers to screen hate speech, graphic harm, and coordinated disinformation at scale. Those engineering choices distribute speech burdens, labor trauma, surveillance exposure, and electricity costs across different parts of society.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <div class="card-meta">Topic 5: Equity and AI Bias</div>
+            <h3>Taglish and Regional Dialect Risks</h3>
+            <p class="body-sm">
+              Everyday Filipino discourse blends English, Tagalog (Taglish), Cebuano, Ilocano, and regional slang, while local labeled corpora remain scarce (Cabasag et al., 2019; Pacaldo &amp; Matias, 2025). In US datasets, African American English tweets were up to 2× as likely to be labeled offensive (Sap et al., 2019), and 2020–2021 Facebook disclosures reported 87% of misinformation classification spending going to the US (Popli, 2021) or English vs. ~9% English-speaking users (Haugen, 2021), motivating local per-language fairness testing.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="card-meta">Topics 3 &amp; 4: Disinformation and Rights</div>
+            <h3>Networked Disinformation Operations</h3>
+            <p class="body-sm">
+              Qualitative research documents a professionalized, networked political disinformation ecosystem in the Philippines (Ong &amp; Cabañes, 2018), alongside Meta's Philippine Coordinated Inauthentic Behavior (CIB) takedowns (2019, 2020, 2022). Detecting deceptive networks pushes platforms toward cross-account profiling, creating compliance and rights risks under RA 10173 (Sec. 11, 12, 16) and threatening free expression.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="card-meta">Topics 5 &amp; 6: Ecological and Labor Sustainability</div>
+            <h3>BPO Exposure and Inference Footprint</h3>
+            <p class="body-sm">
+              The Philippines is a major center for outsourced commercial content moderation (Roberts, 2019), exposing reviewers to secondary trauma and PTSD symptom risks (Steiger et al., 2021, literature review; clinical PTSD prevalence remains unquantified). Meanwhile, generative text models averaged 23.5× the inference energy of text classifiers (Luccioni et al., 2024) and ~500 mL freshwater per 10–50 medium-length GPT-3 responses (Li et al., 2025).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Affected Stakeholders</h2>
+          <p>
+            Every configuration in the simulator shifts benefits and burdens across six stakeholder groups. Improving outcomes for one group typically increases risk or cost for another.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stakeholder Group</th>
+                <th>Primary Exposure and Interest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Everyday and Marginalized Language Users</strong></td>
+                <td>Face viral harassment when hate speech slips past filters (false negatives) and wrongful takedowns when Taglish, Cebuano, or colloquial speech is misclassified (false positives).</td>
+              </tr>
+              <tr>
+                <td><strong>Filipino BPO Content Moderators</strong></td>
+                <td>Outsourced reviewers face psychological risks (secondary trauma, anxiety, and burnout) under heavy graphic queues, alongside job-displacement risks if platforms switch to full automation.</td>
+              </tr>
+              <tr>
+                <td><strong>Platform Operators and Engineers</strong></td>
+                <td>Manage scale, advertiser safety, compute budgets, legal exposure, and maintenance debt alongside voluntary ACM (2018) and ACM/IEEE-CS (1999) obligations to the public interest.</td>
+              </tr>
+              <tr>
+                <td><strong>Journalists, Activists, and Civil Society</strong></td>
+                <td>Depend on platform availability, copyright fair-use safeguards for news and commentary (RA 8293 Sec. 185), specific Statements of Reasons, and public transparency records to contest automated takedowns.</td>
+              </tr>
+              <tr>
+                <td><strong>Regulators and Oversight Bodies</strong></td>
+                <td>Enforce Philippine data privacy standards (RA 10173) and targeted cybercrime offenses such as cyber libel (RA 10175 Sec. 4(c)(4)), while benchmarking platform governance against frameworks like the EU Digital Services Act.</td>
+              </tr>
+              <tr>
+                <td><strong>Environment and Public Power Grid</strong></td>
+                <td>Absorb electricity demand, grid-dependent carbon emissions, and direct and indirect freshwater consumption tied to large-scale AI inference.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recorded Presentation and Demo</h2>
+          <p>
+            Our 10 to 12 minute presentation walks through the Philippine content moderation context, the rule-based architecture, contrasting simulator configurations, and model limitations.
+          </p>
+        </div>
+
+        <div class="video-frame" role="region" aria-label="YouTube Video Placeholder">
+          <!--
+            TO EMBED YOUR RECORDED PRESENTATION:
+            Replace this placeholder block inside .video-frame with:
+            <iframe
+              src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID?rel=0"
+              title="IS 201 Content Moderation Ethics Simulator Presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          -->
+          <h3>Presentation Video Pending Upload</h3>
+          <p class="video-caption">
+            Embed the group's 10 to 12 minute unlisted or public YouTube video using an <code>&lt;iframe&gt;</code> in <code>index.html</code> once recording is finalized.
+          </p>
+        </div>
+
+        <ol class="outline-list">
+          <li><strong>Scenario and Context:</strong> Philippine discourse, disinformation networks, BPO labor, and affected stakeholders.</li>
+          <li><strong>Model Architecture:</strong> Six variables, six indicators, the 4-tier weight scale, and five variable interactions.</li>
+          <li><strong>Live Demo:</strong> Comparing Cost-Cutting Automated, Max Surveillance, and Human-Centered 5IR/DSA configurations.</li>
+          <li><strong>Reflection and Limits:</strong> Who gains, who loses, and what a static deterministic model leaves out.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>IS 201: Computer Ethics, University of the Philippines</span>
+      <span>All simulator scores (0–100) are hypothetical, illustrative indices rather than real-world statistical predictions.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator | AI Content Moderation Ethics Simulator (IS 201)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="up-accent-strip" aria-hidden="true">
+    <div class="maroon"></div>
+    <div class="green"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="./index.html">
+        <span class="brand-mark">IS 201</span>
+        <span class="brand-text">
+          <span class="brand-title">Content Moderation Ethics Simulator</span>
+          <span class="brand-sub">University of the Philippines, Computer Ethics</span>
+        </span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="site-nav">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./simulator.html" class="active" aria-current="page">Simulator</a></li>
+          <li><a href="./model.html">How the Model Works</a></li>
+          <li><a href="./references.html">References &amp; Info</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero page-hero-compact">
+      <div class="container">
+        <h1>AI Content Moderation Simulator</h1>
+        <div class="callout">
+          <strong>Evidence-Informed Hypothetical Index Notice:</strong> Every indicator starts at a neutral baseline of <code>50</code> on a <code>0–100</code> scale and shifts using researcher-assigned illustrative tiers (<code>±5</code>, <code>±10</code>, <code>±15</code>, <code>±20</code>). Literature informs rule direction and rationale, not exact point values. Six independent scores are shown without a combined ethical total; they are <strong>not</strong> validated empirical predictions.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact-top">
+      <div class="container">
+        <div class="preset-bar">
+          <div class="preset-group" id="presetGroup"></div>
+          <a href="./model.html#rules" class="btn btn-sm">Inspect Rule Weights</a>
+        </div>
+
+        <div class="sim-layout">
+          <section class="panel" aria-label="Decision Variables">
+            <div class="panel-header">
+              <h2 class="panel-title">Platform Design Decisions</h2>
+              <span class="panel-meta">6 variables</span>
+            </div>
+            <div id="varsContainer"></div>
+          </section>
+
+          <section class="panel" aria-label="Consequence Indicators">
+            <div class="panel-header">
+              <h2 class="panel-title">Consequence Dashboard</h2>
+              <span class="panel-meta mono">0–100 index, baseline 50</span>
+            </div>
+            <div id="indsContainer"></div>
+            <div class="radar-wrap">
+              <svg id="radarChart" role="img" aria-label="Six-axis radar chart of consequence indicators"></svg>
+            </div>
+          </section>
+        </div>
+
+        <section class="analysis-grid" aria-label="Dynamic Ethical Explanations">
+          <div class="analysis-col">
+            <h3>Why Scores Changed and Active Interactions</h3>
+            <ul class="analysis-list" id="whyList"></ul>
+          </div>
+
+          <div class="analysis-col">
+            <h3>Who Gains and Who Loses</h3>
+            <ul class="analysis-list" id="whoList"></ul>
+          </div>
+
+          <div class="analysis-col">
+            <h3>Trade-Off and Ethical Lenses</h3>
+            <p id="tradeSummary" class="trade-summary"></p>
+            <div class="lens-grid">
+              <div class="lens-item">
+                <strong>Consequentialism: Overall Outcomes</strong>
+                <span id="lensConseq"></span>
+              </div>
+              <div class="lens-item">
+                <strong>Deontology: Duties and Rights</strong>
+                <span id="lensDeont"></span>
+              </div>
+              <div class="lens-item">
+                <strong>Virtue Ethics: Professional Character</strong>
+                <span id="lensVirtue"></span>
+              </div>
+              <div class="lens-item">
+                <strong>Justice and Fairness: Burden Distribution</strong>
+                <span id="lensJustice"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>IS 201: Computer Ethics, University of the Philippines</span>
+      <span>Every indicator starts at 50, adds main effects and triggered interactions, and clamps to [0, 100].</span>
+    </div>
+  </footer>
+
+  <script src="./js/model-data.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/simulator-ui.js"></script>
+</body>
+</html>

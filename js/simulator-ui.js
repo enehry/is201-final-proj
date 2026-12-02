@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Simulator UI Controller: IS 201 AI Content Moderation Ethics Simulator
+   ========================================================================== */
+
+(function () {
+  var Data = window.ModelData;
+  var Engine = window.EthicsEngine;
+  if (!Data || !Engine) return;
+
+  function cloneState(src) {
+    var out = {};
+    Object.keys(src).forEach(function (k) {
+      out[k] = src[k];
+    });
+    return out;
+  }
+
+  function resolveInitialState() {
+    var params = new URLSearchParams(window.location.search);
+    var presetId = params.get("preset");
+    if (presetId) {
+      var found = Data.PRESETS.find(function (p) { return p.id === presetId; });
+      if (found) return cloneState(found.state);
+    }
+    return cloneState(Data.DEFAULT_STATE);
+  }
+
+  var state = resolveInitialState();
+  var prevScores = null;
+  var deltaTimers = {};
+
+  var presetGroupEl = document.getElementById("presetGroup");
+  var varsEl = document.getElementById("varsContainer");
+  var indsEl = document.getElementById("indsContainer");
+  var radarEl = document.getElementById("radarChart");
+  var whyEl = document.getElementById("whyList");
+  var whoEl = document.getElementById("whoList");
+  var tradeEl = document.getElementById("tradeSummary");
+  var lensConseqEl = document.getElementById("lensConseq");
+  var lensDeontEl = document.getElementById("lensDeont");
+  var lensVirtueEl = document.getElementById("lensVirtue");
+  var lensJusticeEl = document.getElementById("lensJustice");
+
+  function statesEqual(a, b) {
+    return Data.VARIABLES.every(function (v) {
+      return a[v.id] === b[v.id];
+    });
+  }
+
+  function formatSigned(n) {
+    return n > 0 ? "+" + n : "\u2212" + Math.abs(n);
+  }
+
+  function renderPresets() {
+    if (!presetGroupEl) return;
+    presetGroupEl.innerHTML = "";
+
+    var label = document.createElement("span");
+    label.className = "preset-label";
+    label.textContent = "Scenarios:";
+    presetGroupEl.appendChild(label);
+
+    Data.PRESETS.forEach(function (p) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm preset-btn";
+      btn.dataset.presetId = p.id;
+      btn.title = p.summary;
+      btn.textContent = p.name;
+      btn.addEventListener("click", function () {
+        state = cloneState(p.state);
+        render();
+      });
+      presetGroupEl.appendChild(btn);
+    });
+
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.id = "resetBtn";
+    resetBtn.className = "btn btn-sm";
+    resetBtn.textContent = "Reset Default";
+    resetBtn.addEventListener("click", function () {
+      state = cloneState(Data.DEFAULT_STATE);
+      render();
+    });
+    presetGroupEl.appendChild(resetBtn);
+  }
+
+  function renderVariables() {
+    if (!varsEl) return;
+    varsEl.innerHTML = "";
+
+    Data.VARIABLES.forEach(function (v) {
+      var block = document.createElement("div");
+      block.className = "var-block";
+
+      var head = document.createElement("div");
+      head.className = "var-head";
+
+      var title = document.createElement("div");
+      title.className = "var-name";
+
+      var code = document.createElement("span");
+      code.className = "var-code";
+      code.textContent = v.code;
+
+      title.appendChild(code);
+      title.appendChild(document.createTextNode(v.name));
+      head.appendChild(title);
+
+      var desc = document.createElement("p");
+      desc.className = "var-desc";
+      desc.textContent = v.description;
+
+      var seg = document.createElement("div");
+      seg.className = "seg-group";
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-label", v.name);
+      seg.dataset.var = v.id;
+
+      v.options.forEach(function (opt) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seg-btn";
+        btn.dataset.var = v.id;
+        btn.dataset.opt = opt.id;
+        btn.setAttribute("aria-pressed", state[v.id] === opt.id ? "true" : "false");
+        btn.textContent = opt.label;
+        btn.addEventListener("click", function () {
+          if (state[v.id] === opt.id) return;
+          state[v.id] = opt.id;
+          render();
+        });
+        seg.appendChild(btn);
+      });
+
+      block.appendChild(head);
+      block.appendChild(desc);
+      block.appendChild(seg);
+      varsEl.appendChild(block);
+    });
+  }
+
+  function buildIndicatorsSkeleton() {
+    if (!indsEl) return;
+    indsEl.innerHTML = "";
+
+    Data.INDICATORS.forEach(function (ind) {
+      var item = document.createElement("div");
+      item.className = "ind-item";
+
+      var top = document.createElement("div");
+      top.className = "ind-top";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "ind-title-wrap";
+
+      var nameEl = document.createElement("span");
+      nameEl.className = "ind-name";
+      nameEl.textContent = ind.code + ": " + ind.name;
+
+      var pillarEl = document.createElement("span");
+      pillarEl.className = "ind-pillar";
+      pillarEl.textContent = ind.pillar;
+
+      titleWrap.appendChild(nameEl);
+      titleWrap.appendChild(pillarEl);
+
+      var scoreWrap = document.createElement("div");
+      scoreWrap.className = "ind-score-wrap";
+
+      var deltaEl = document.createElement("span");
+      deltaEl.className = "ind-delta";
+      deltaEl.id = "delta-" + ind.id;
+
+      var scoreEl = document.createElement("span");
+      scoreEl.className = "ind-score";
+      scoreEl.id = "score-" + ind.id;
+      scoreEl.textContent = "50";
+
+      scoreWrap.appendChild(deltaEl);
+      scoreWrap.appendChild(scoreEl);
+
+      top.appendChild(titleWrap);
+      top.appendChild(scoreWrap);
+
+      var track = document.createElement("div");
+      track.className = "ind-track";
+
+      var baseline = document.createElement("span");
+      baseline.className = "ind-baseline-tick";
+      baseline.title = "Baseline: 50";
+
+      var fill = document.createElement("div");
+      fill.className = "ind-fill";
+      fill.id = "fill-" + ind.id;
+      fill.style.backgroundColor = ind.color;
+
+      track.appendChild(fill);
+      track.appendChild(baseline);
+
+      var trace = document.createElement("div");
+      trace.className = "ind-trace";
+      trace.id = "trace-" + ind.id;
+
+      item.appendChild(top);
+      item.appendChild(track);
+      item.appendChild(trace);
+      indsEl.appendChild(item);
+    });
+  }
+
+  function renderRadar(scores) {
+    if (!radarEl) return;
+    var svgNS = "http://www.w3.org/2000/svg";
+    radarEl.innerHTML = "";
+
+    var width = 340;
+    var height = 280;
+    var cx = 170;
+    var cy = 140;
+    var maxR = 88;
+    var count = Data.INDICATORS.length;
+
+    radarEl.setAttribute("viewBox", "0 0 " + width + " " + height);
+
+    function pointAt(idx, value) {
+      var angle = -Math.PI / 2 + (idx * 2 * Math.PI) / count;
+      var r = (value / 100) * maxR;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    }
+
+    // Concentric hexagonal grid rings at 25, 50, 75, 100
+    [25, 50, 75, 100].forEach(function (ringVal) {
+      var pts = [];
+      for (var i = 0; i < count; i++) {
+        var pt = pointAt(i, ringVal);
+        pts.push(pt.x.toFixed(1) + "," + pt.y.toFixed(1));
+      }
+      var poly = document.createElementNS(svgNS, "polygon");
+      poly.setAttribute("points", pts.join(" "));
+      poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", ringVal === 50 ? "#a1a1aa" : "#e4e4e7");
+      poly.setAttribute("stroke-width", ringVal === 50 ? "1.2" : "1");
+      if (ringVal === 50) {
+        poly.setAttribute("stroke-dasharray", "3 3");
+      }
+      radarEl.appendChild(poly);
+    });
+
+    // Axis spokes + labels
+    Data.INDICATORS.forEach(function (ind, i) {
+      var outer = pointAt(i, 100);
+      var line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", cx);
+      line.setAttribute("y1", cy);
+      line.setAttribute("x2", outer.x.toFixed(1));
+      line.setAttribute("y2", outer.y.toFixed(1));
+      line.setAttribute("stroke", "#e4e4e7");
+      line.setAttribute("stroke-width", "1");
+      radarEl.appendChild(line);
+
+      var labelPt = pointAt(i, 122);
+      var text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", labelPt.x.toFixed(1));
+      text.setAttribute("y", (labelPt.y + 3).toFixed(1));
+      text.setAttribute("font-family", "JetBrains Mono, ui-monospace, monospace");
+      text.setAttribute("font-size", "10");
+      text.setAttribute("font-weight", "600");
+      text.setAttribute("fill", "#18181b");
+
+      var anchor = "middle";
+      if (labelPt.x > cx + 15) anchor = "start";
+      else if (labelPt.x < cx - 15) anchor = "end";
+      text.setAttribute("text-anchor", anchor);
+      text.textContent = ind.shortName + " (" + scores[ind.id] + ")";
+      radarEl.appendChild(text);
+    });
+
+    // Active polygon (UP Maroon)
+    var dataPts = Data.INDICATORS.map(function (ind, i) {
+      var p = pointAt(i, scores[ind.id]);
+      return p.x.toFixed(1) + "," + p.y.toFixed(1);
+    });
+
+    var dataPoly = document.createElementNS(svgNS, "polygon");
+    dataPoly.setAttribute("points", dataPts.join(" "));
+    dataPoly.setAttribute("fill", "rgba(123, 17, 19, 0.14)");
+    dataPoly.setAttribute("stroke", "#7b1113");
+    dataPoly.setAttribute("stroke-width", "2");
+    radarEl.appendChild(dataPoly);
+
+    // Sharp square vertex markers (0px geometry)
+    Data.INDICATORS.forEach(function (ind, i) {
+      var p = pointAt(i, scores[ind.id]);
+      var rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("x", (p.x - 2.5).toFixed(1));
+      rect.setAttribute("y", (p.y - 2.5).toFixed(1));
+      rect.setAttribute("width", "5");
+      rect.setAttribute("height", "5");
+      rect.setAttribute("fill", "#7b1113");
+      rect.setAttribute("stroke", "#ffffff");
+      rect.setAttribute("stroke-width", "1");
+      radarEl.appendChild(rect);
+    });
+  }
+
+  function render() {
+    // Update segmented button pressed state
+    document.querySelectorAll(".seg-btn").forEach(function (btn) {
+      var isPressed = state[btn.dataset.var] === btn.dataset.opt;
+      btn.setAttribute("aria-pressed", isPressed ? "true" : "false");
+    });
+
+    // Highlight active preset button if exact match
+    document.querySelectorAll(".preset-btn").forEach(function (btn) {
+      var p = Data.PRESETS.find(function (item) { return item.id === btn.dataset.presetId; });
+      btn.classList.toggle("active-preset", Boolean(p && statesEqual(state, p.state)));
+    });
+
+    var result = Engine.evaluate(state);
+
+    // Update indicator bars, deltas, and inline arithmetic trace
+    Data.INDICATORS.forEach(function (ind) {
+      var score = result.scores[ind.id];
+      var raw = result.raw[ind.id];
+      var scoreEl = document.getElementById("score-" + ind.id);
+      var fillEl = document.getElementById("fill-" + ind.id);
+      var deltaEl = document.getElementById("delta-" + ind.id);
+      var traceEl = document.getElementById("trace-" + ind.id);
+
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (fillEl) fillEl.style.width = score + "%";
+
+      if (deltaEl && prevScores && prevScores[ind.id] !== score) {
+        var diff = score - prevScores[ind.id];
+        deltaEl.textContent = (diff > 0 ? "\u25b2 +" : "\u25bc \u2212") + Math.abs(diff);
+        deltaEl.className = "ind-delta show " + (diff > 0 ? "up" : "down");
+        if (deltaTimers[ind.id]) clearTimeout(deltaTimers[ind.id]);
+        deltaTimers[ind.id] = setTimeout(function () {
+          deltaEl.classList.remove("show");
+        }, 2400);
+      }
+
+      if (traceEl) {
+        traceEl.innerHTML = "";
+        var baseSpan = document.createElement("span");
+        baseSpan.textContent = "50";
+        traceEl.appendChild(baseSpan);
+
+        result.traces[ind.id].forEach(function (t) {
+          var part = document.createElement("span");
+          if (t.isInteraction) {
+            part.className = "trace-ix";
+            part.textContent = formatSigned(t.delta) + " [" + t.label + "]";
+          } else {
+            part.className = t.delta > 0 ? "trace-pos" : "trace-neg";
+            part.textContent = formatSigned(t.delta) + " (" + t.source + ")";
+          }
+          traceEl.appendChild(part);
+        });
+
+        var eqSpan = document.createElement("span");
+        eqSpan.textContent = raw !== score
+          ? "= " + raw + " (clamped to " + score + ")"
+          : "= " + score;
+        traceEl.appendChild(eqSpan);
+      }
+    });
+
+    prevScores = cloneState(result.scores);
+    renderRadar(result.scores);
+
+    // Update Why Scores Changed
+    if (whyEl) {
+      whyEl.innerHTML = "";
+      if (result.whyList.length === 0) {
+        var liEmpty = document.createElement("li");
+        liEmpty.textContent = "Main effects applied from baseline 50.";
+        whyEl.appendChild(liEmpty);
+      } else {
+        result.whyList.forEach(function (item) {
+          var li = document.createElement("li");
+          if (item.isInteraction) {
+            li.className = "ix-item";
+            var tag = document.createElement("span");
+            tag.className = "ix-tag";
+            tag.textContent = item.code + " (" + item.deltaText + ")";
+            var titleEl = document.createElement("strong");
+            titleEl.textContent = item.title;
+            var pEl = document.createElement("span");
+            pEl.textContent = item.text;
+            li.appendChild(tag);
+            li.appendChild(titleEl);
+            li.appendChild(pEl);
+          } else {
+            li.textContent = item.text;
+          }
+          whyEl.appendChild(li);
+        });
+      }
+    }
+
+    // Update Who Gains / Who Loses
+    if (whoEl) {
+      whoEl.innerHTML = "";
+      result.whoList.forEach(function (txt) {
+        var li = document.createElement("li");
+        li.textContent = txt;
+        whoEl.appendChild(li);
+      });
+    }
+
+    // Update Trade-Off & 4 Ethical Lenses
+    if (tradeEl) tradeEl.textContent = result.tradeSummary;
+    if (lensConseqEl) lensConseqEl.textContent = result.lenses.consequentialism;
+    if (lensDeontEl) lensDeontEl.textContent = result.lenses.deontology;
+    if (lensVirtueEl) lensVirtueEl.textContent = result.lenses.virtue;
+    if (lensJusticeEl) lensJusticeEl.textContent = result.lenses.justice;
+  }
+
+  renderPresets();
+  renderVariables();
+  buildIndicatorsSkeleton();
+  render();
+})();

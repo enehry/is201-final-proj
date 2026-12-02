@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the Model Works | AI Content Moderation Ethics Simulator (IS 201)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="up-accent-strip" aria-hidden="true">
+    <div class="maroon"></div>
+    <div class="green"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="./index.html">
+        <span class="brand-mark">IS 201</span>
+        <span class="brand-text">
+          <span class="brand-title">Content Moderation Ethics Simulator</span>
+          <span class="brand-sub">University of the Philippines, Computer Ethics</span>
+        </span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="site-nav">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./simulator.html">Simulator</a></li>
+          <li><a href="./model.html" class="active" aria-current="page">How the Model Works</a></li>
+          <li><a href="./references.html">References &amp; Info</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>How the Model Works</h1>
+        <p class="lead">
+          Every indicator shift in this simulator follows a fixed, inspectable rule: <strong>IF</strong> a platform decision takes a specific value, <strong>THEN</strong> an indicator changes by a defined tier weight, <strong>BECAUSE</strong> of documented empirical evidence or IS 201 ethical principles.
+        </p>
+        <div class="callout callout-spaced">
+          <strong>Hypothetical Index Disclaimer:</strong> All <code>0–100</code> scores are researcher-assigned, illustrative ethical trade-off indices, not validated measurements or real-world statistical predictions. Cited studies inform rule direction and rationale, not exact point magnitudes. The simulator outputs six independent scores (no combined overall score) with zero hidden weights.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Evidence-Informed Hypothetical Scoring Framework</h2>
+          <p>
+            Every indicator starts at baseline <strong>50</strong> (providing symmetric headroom), sums each active option's main effect once plus each triggered interaction at most once, and clamps once to <strong>[0, 100]</strong>: <code>Score = clamp(50 + Σ Main Effects + Σ Interactions, 0, 100)</code>. No cited study empirically establishes exact <code>±5</code>, <code>±10</code>, <code>±15</code>, or <code>±20</code> values.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Weight Tier</th>
+                <th class="num">Point Shift</th>
+                <th>Illustrative Assignment Criterion</th>
+                <th>Example in This Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tier-tag">Tier 1: Minor / Secondary</span></td>
+                <td class="num"><code>±5</code></td>
+                <td>Indirect, modest, or secondary documented impact.</td>
+                <td>Extra server and storage overhead from Statement of Reasons audit logs (<code>−5</code> Env. Sustainability).</td>
+              </tr>
+              <tr>
+                <td><span class="tier-tag">Tier 2: Moderate</span></td>
+                <td class="num"><code>±10</code></td>
+                <td>Clear, direct single-factor trade-off grounded in literature or governance standards.</td>
+                <td>Fully automated moderation removing human contextual checks (<code>−10</code> Equity).</td>
+              </tr>
+              <tr>
+                <td><span class="tier-tag major">Tier 3: Major</span></td>
+                <td class="num"><code>±15</code></td>
+                <td>Primary structural risk or protection central to the scenario's ethical tension.</td>
+                <td>Network and behavioral profiling raising RA 10173 privacy risks (<code>−15</code> Privacy &amp; Speech).</td>
+              </tr>
+              <tr>
+                <td><span class="tier-tag dominant">Tier 4: Dominant</span></td>
+                <td class="num"><code>±20</code></td>
+                <td>Single most decisive architectural driver modeled on an indicator.</td>
+                <td>Always-On Multimodal LLM vs. Lightweight Classifier (<code>−20</code> vs. <code>+20</code> Env. Sustainability), reflecting Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>What the Six Independent Indicators Measure</h2>
+          <p>
+            The dashboard displays six independent indices with equal visual weight rather than collapsing them into a single ethical score. Composite subdimensions (in I3 and I6) and scope boundaries (in I4) are stated explicitly below.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th>Course Pillar / Dimension</th>
+                <th>Defined Scope &amp; High Score (Near 100)</th>
+                <th>Low Score Meaning (Near 0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
+                <td>Equity &amp; Social Justice</td>
+                <td>Relative parity across English, Taglish, Cebuano, and minority speakers with low disparate error rates.</td>
+                <td>Non-English and marginalized communities face disproportionate wrongful takedowns or missed abuse.</td>
+              </tr>
+              <tr>
+                <td><strong>I2: Governance &amp; Due Process</strong></td>
+                <td>Technology Governance</td>
+                <td>Clear notices, factor-level explainability, public transparency records, and meaningful human appeals.</td>
+                <td>Opaque takedowns, rubber-stamp oversight without override authority, and obstructed appeal paths.</td>
+              </tr>
+              <tr>
+                <td><strong>I3: Environmental Sustainability</strong></td>
+                <td>Sustainability (Ecological)</td>
+                <td>Composite directional index combining non-interchangeable subdimensions: inference electricity, grid-dependent carbon emissions, and direct/indirect freshwater consumption.</td>
+                <td>Heavy continuous electricity and evaporative cooling water demand from platform-wide LLM inference.</td>
+              </tr>
+              <tr>
+                <td><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
+                <td>Sustainability (Labor Exposure)</td>
+                <td><strong>Scoped strictly to psychological exposure risk</strong> from graphic/toxic queues (does not capture BPO job displacement from automation).</td>
+                <td>Acute secondary trauma exposure, emotional exhaustion, and PTSD symptom risk under surging queues.</td>
+              </tr>
+              <tr>
+                <td><strong>I5: Information Safety</strong></td>
+                <td>Safety &amp; Integrity</td>
+                <td>Strong relative mitigation of hate speech, graphic harm, and coordinated deceptive networks.</td>
+                <td>Harmful content and organized disinformation campaigns spread largely unchecked.</td>
+              </tr>
+              <tr>
+                <td><strong>I6: Privacy &amp; Free Expression</strong></td>
+                <td>Digital Rights</td>
+                <td>Composite index grouping informational privacy (RA 10173 principles) and legitimate speech, dissent, and copyright fair use (RA 8293 Sec. 185); subdimensions may diverge in practice.</td>
+                <td>Opaque behavioral profiling, heightened RA 10173 compliance risks, speech chilling, and heavy wrongful removals.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-header">
+          <h2>Main-Effect Rule Matrix</h2>
+          <p>
+            Filter by variable to inspect all 16 option rules, their supporting literature or legal code, the IS 201 course concepts applied, and each rule-specific assumption.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="ruleFilterBar" role="group" aria-label="Filter rules by variable"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Variable &amp; Option</th>
+                <th class="num">I1 Eq</th>
+                <th class="num">I2 Gov</th>
+                <th class="num">I3 Env</th>
+                <th class="num">I4 Mod</th>
+                <th class="num">I5 Saf</th>
+                <th class="num">I6 Priv</th>
+                <th>Supporting Evidence / Law</th>
+                <th>IS 201 Concepts</th>
+                <th>Rule-Specific Assumption</th>
+              </tr>
+            </thead>
+            <tbody id="ruleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Variable Interactions</h2>
+          <p>
+            Five distinct variable pairs trigger an additional effect only when both choices occur together, capturing non-linear failures such as compounded dialect bias and the rubber-stamp problem.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Interaction &amp; Tier</th>
+                <th>Variable Pair</th>
+                <th>Trigger Condition</th>
+                <th class="num">Extra Effect</th>
+                <th>Evidence &amp; Reasoning</th>
+                <th>IS 201 Concepts</th>
+                <th>Rule-Specific Assumption</th>
+              </tr>
+            </thead>
+            <tbody id="interactionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Worked Scenarios and Exhaustive Verification</h2>
+          <p>
+            All <code>3 × 2 × 3 × 3 × 2 × 3 = 324</code> combinations were verified programmatically. Across every setup, the highest possible minimum score across all six indicators is <strong>60</strong>, confirming that no single configuration avoids trade-offs.
+          </p>
+        </div>
+
+        <div id="workedExamplesContainer"></div>
+
+        <div class="table-wrap table-wrap-spaced">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Indicator across 324 Combinations</th>
+                <th class="num">Min</th>
+                <th class="num">Max</th>
+                <th class="num">Mean</th>
+                <th>Range Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
+                <td class="num">0</td>
+                <td class="num">90</td>
+                <td class="num">46.8</td>
+                <td>Full range; responds strongly to language coverage and threshold interaction.</td>
+              </tr>
+              <tr>
+                <td><strong>I2: Governance &amp; Due Process</strong></td>
+                <td class="num">0</td>
+                <td class="num">100</td>
+                <td class="num">53.9</td>
+                <td>Full range; rewards explainable human oversight and penalizes opaque automation.</td>
+              </tr>
+              <tr>
+                <td><strong>I3: Environmental Sustainability</strong></td>
+                <td class="num">0</td>
+                <td class="num">85</td>
+                <td class="num">45.6</td>
+                <td>Reflects Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio and multi-pass routing.</td>
+              </tr>
+              <tr>
+                <td><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
+                <td class="num">20</td>
+                <td class="num">80</td>
+                <td class="num">55.8</td>
+                <td>Tracks BPO graphic-queue exposure and proactive queue surges (excludes automation job-displacement risk).</td>
+              </tr>
+              <tr>
+                <td><strong>I5: Information Safety</strong></td>
+                <td class="num">0</td>
+                <td class="num">100</td>
+                <td class="num">63.6</td>
+                <td>Full range; trades off directly against privacy and linguistic equity.</td>
+              </tr>
+              <tr>
+                <td><strong>I6: Privacy &amp; Free Expression</strong></td>
+                <td class="num">0</td>
+                <td class="num">100</td>
+                <td class="num">47.9</td>
+                <td>Full range; tracks profiling proportionality, RA 10173 compliance risks, and speech chilling.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Model-Wide Assumptions and Limitations</h2>
+          <p>
+            Explicitly stating what this deterministic model simplifies or leaves out is part of responsible design.
+          </p>
+        </div>
+
+        <ol class="editorial-list">
+          <li>
+            <h3>1. Hypothetical Non-Predictive Index</h3>
+            <p>
+              Scores from 0 to 100 are researcher-assigned directional trade-offs informed by literature. They are not validated empirical metrics, error rates, clinical prevalence estimates, or platform KPIs.
+            </p>
+          </li>
+          <li>
+            <h3>2. Equal Visual Presentation vs. Stakeholder Priorities</h3>
+            <p>
+              The simulator outputs six independent scores without computing a single overall ethical score. Real stakeholders assign different priorities: BPO workers weigh exposure and job security heavily, while regulators emphasize due process and statutory compliance.
+            </p>
+          </li>
+          <li>
+            <h3>3. Composite Indicator Simplifications (I3 and I6)</h3>
+            <p>
+              I3 groups electricity use, grid-dependent carbon emissions, and freshwater consumption, which are distinct and non-interchangeable metrics. I6 groups informational privacy and free expression, even though privacy and speech protections can diverge in real disputes.
+            </p>
+          </li>
+          <li>
+            <h3>4. Exposure-Only Scope of Moderator Wellbeing (I4)</h3>
+            <p>
+              I4 measures psychological exposure to traumatic content only. Full automation increases I4 because reviewers avoid graphic queues, but the model does not score automation-driven BPO job displacement or workplace supports such as image blurring, mandatory rotation, and trauma-informed counseling.
+            </p>
+          </li>
+          <li>
+            <h3>5. Philippine Empirical Evidence Gaps</h3>
+            <p>
+              Public per-language error audits of commercial platforms across Taglish, Cebuano, Ilocano, and Hiligaynon, as well as clinical PTSD prevalence studies among Filipino moderators, remain scarce. Where local empirical data are absent, international studies are used as testable risk hypotheses.
+            </p>
+          </li>
+          <li>
+            <h3>6. Static Policy Snapshot</h3>
+            <p>
+              Adversarial disinformation networks, linguistic slang, and regulatory regimes evolve over time, whereas the simulator captures discrete platform configurations at a single point in time.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>IS 201: Computer Ethics, University of the Philippines</span>
+      <span>Rule tables and worked examples are rendered directly from <code>js/model-data.js</code> and <code>js/engine.js</code>.</span>
+    </div>
+  </footer>
+
+  <script src="./js/model-data.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/model-page.js"></script>
+</body>
+</html>

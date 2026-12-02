@@ -1,0 +1,103 @@
+# AI Content Moderation Ethics Simulator
+
+**Course:** IS 201: Computer Ethics (AY 2026–2027)  
+**Faculty-in-Charge:** Dr. Reinald Adrian Pugoy, Faculty of Information and Communication Studies (FICS), University of the Philippines Open University  
+**Scenario:** #10, Content Moderation (AI detection of misinformation, hate speech, and harmful content in the Philippines and Southeast Asia)
+
+## Overview
+
+This repository contains a deterministic, rule-based Ethics Simulator built in plain HTML, CSS, and JavaScript for direct hosting on GitHub Pages with zero build steps. It models how six platform design decisions distribute ethical benefits and burdens across six independent indicators grounded in IS 201 pillars, empirical literature, and Philippine and international governance standards.
+
+> **Hypothetical Index Notice:** All `0–100` scores in this simulator are researcher-assigned, illustrative trade-off indices starting from a neutral baseline of `50`. Cited literature informs rule direction and rationale rather than exact numerical point values (`±5`, `±10`, `±15`, `±20`). Scores are not validated empirical predictions or platform KPIs.
+
+## Website Pages
+
+1. **[index.html](./index.html) (Home):** Project overview, team details, Philippine and Southeast Asian context, affected stakeholders, and recorded presentation embed.
+2. **[simulator.html](./simulator.html) (Interactive Simulator):** Six decision variables (`324` total configurations), three contrasting presets, six independent `0–100` consequence indicators with a live six-axis SVG radar chart, inline arithmetic traces, triggered interaction alerts, stakeholder analysis, and dynamic mapping to four ethical lenses (Consequentialism, Deontology, Virtue Ethics, and Justice & Fairness).
+3. **[model.html](./model.html) (How the Model Works):** Evidence-Informed Hypothetical Scoring Framework, filterable 16-rule main-effect matrix, all five variable interactions with explicit workflow mechanisms, worked scenarios (Presets A, B, and C), 324-combination range summary, and model-wide assumptions and limitations.
+4. **[references.html](./references.html) (References & Info):** Complete APA 7 bibliography (`30` verified academic, testimony, statutory, and governance references with links/DOIs), Declaration of AI Use, and Who Did What contribution table.
+
+## Model Summary
+
+### Six Decision Variables
+
+| Code   | Variable                          | Options                                                                                    |
+| :----- | :-------------------------------- | :----------------------------------------------------------------------------------------- |
+| **V1** | AI Detection Threshold            | `Lenient` / `Balanced` / `Aggressive Auto-Removal`                                         |
+| **V2** | Language & Cultural Training Data | `English-Dominant` / `Multilingual + Local Dialects`                                       |
+| **V3** | Human Oversight & Appeals         | `Fully Automated` / `Appeals-Only Review` / `Proactive Borderline Review`                  |
+| **V4** | Transparency & Explainability     | `Opaque Notice` / `AI Disclosure Only` / `Statement of Reasons + Audit`                    |
+| **V5** | User Data & Behavioral Profiling  | `Content-Only Analysis` / `Network & Behavioral (CIB)`                                     |
+| **V6** | AI Model Architecture             | `Lightweight Classifier` / `Hybrid Triage (Classifier → LLM)` / `Always-On Multimodal LLM` |
+
+### Six Independent Consequence Indicators
+
+- **I1:** Linguistic & Demographic Equity _(Equity & Social Justice)_
+- **I2:** Governance & Due Process _(Technology Governance & Responsible Innovation)_
+- **I3:** Environmental Sustainability _(Computing & Sustainability: Ecological)_
+- **I4:** Moderator Wellbeing, Exposure-Related _(Computing & Sustainability: Social/Labor)_
+- **I5:** Information Safety _(Safety & Integrity)_
+- **I6:** Privacy & Free Expression _(Digital Rights)_
+
+### Scoring Formula
+
+Each indicator starts at `50`, adds active main effects once and each triggered interaction at most once, and clamps once to `[0, 100]`:
+
+```text
+Final Score_i = clamp(50 + sum(active main effects for i) + sum(active interactions for i), 0, 100)
+```
+
+Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible minimum score across all six indicators is `60`, confirming that every configuration involves genuine trade-offs.
+
+## Repository Structure
+
+```text
+.
+├── index.html                           # Page 1: Home & scenario context
+├── simulator.html                       # Page 2: Interactive simulator
+├── model.html                           # Page 3: Rules, interactions & worked examples
+├── references.html                      # Page 4: APA 7 references, AI use & contributions
+├── css/
+│   └── styles.css                       # Shared vanilla CSS design system (0px geometry)
+├── js/
+│   ├── model-data.js                    # Canonical variables, indicators, rules, interactions & presets
+│   ├── engine.js                        # Deterministic scoring engine & explanation generator
+│   ├── simulator-ui.js                  # Interactive dashboard, radar SVG & rule traces
+│   └── model-page.js                    # Dynamic renderer for model.html tables & worked scenarios
+└── documents/
+    ├── research-brief.md                # Verified evidence base, architecture summary & APA 7 references
+    └── model-rules-and-evidence.md      # Full rule-by-rule rationale, interactions & worked arithmetic
+```
+
+## Running Locally
+
+No package installation or build step is required. Open `index.html` directly in a browser, or start a local static server from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000/`.
+
+## Verifying Model Logic
+
+To confirm preset parity and run an exhaustive check across all `324` configurations using Node.js:
+
+```bash
+node -e '
+const Data = require("./js/model-data.js");
+const Engine = require("./js/engine.js")(Data);
+Data.PRESETS.forEach(p => {
+  const res = Engine.evaluate(p.state);
+  console.log(p.name, res.scores, res.triggeredInteractions.map(x => x.code));
+});
+'
+```
+
+## GitHub Pages Deployment
+
+All internal links and asset paths are relative (`./css/styles.css`, `./js/...`, `./simulator.html`). To publish on GitHub Pages:
+
+1. Push this repository to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select your default branch (`main`) and `/ (root)`, then save.
