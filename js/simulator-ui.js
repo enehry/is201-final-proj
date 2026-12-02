@@ -210,16 +210,35 @@
     });
   }
 
+  function wrapLabel(text, maxChars) {
+    var words = text.split(/\s+/);
+    var lines = [];
+    var current = "";
+    words.forEach(function (word) {
+      if (!current) {
+        current = word;
+      } else if ((current + " " + word).length <= maxChars) {
+        current += " " + word;
+      } else {
+        lines.push(current);
+        current = word;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
   function renderRadar(scores) {
     if (!radarEl) return;
     var svgNS = "http://www.w3.org/2000/svg";
     radarEl.innerHTML = "";
 
-    var width = 340;
-    var height = 280;
-    var cx = 170;
-    var cy = 140;
-    var maxR = 88;
+    var width = 420;
+    var height = 300;
+    var cx = 210;
+    var cy = 150;
+    var maxR = 96;
+    var lineHeight = 14;
     var count = Data.INDICATORS.length;
 
     radarEl.setAttribute("viewBox", "0 0 " + width + " " + height);
@@ -251,7 +270,7 @@
       radarEl.appendChild(poly);
     });
 
-    // Axis spokes + labels
+    // Axis spokes + word-wrapped labels (name lines + score) kept cleanly inside viewBox
     Data.INDICATORS.forEach(function (ind, i) {
       var outer = pointAt(i, 100);
       var line = document.createElementNS(svgNS, "line");
@@ -263,20 +282,55 @@
       line.setAttribute("stroke-width", "1");
       radarEl.appendChild(line);
 
-      var labelPt = pointAt(i, 122);
-      var text = document.createElementNS(svgNS, "text");
-      text.setAttribute("x", labelPt.x.toFixed(1));
-      text.setAttribute("y", (labelPt.y + 3).toFixed(1));
-      text.setAttribute("font-family", "JetBrains Mono, ui-monospace, monospace");
-      text.setAttribute("font-size", "10");
-      text.setAttribute("font-weight", "600");
-      text.setAttribute("fill", "#18181b");
+      var isSide = Math.abs(outer.x - cx) > 15;
+      var nameLines = isSide ? wrapLabel(ind.shortName, 10) : [ind.shortName];
+      var totalLines = nameLines.length + 1;
 
+      var lx = outer.x;
+      var ly = outer.y;
       var anchor = "middle";
-      if (labelPt.x > cx + 15) anchor = "start";
-      else if (labelPt.x < cx - 15) anchor = "end";
+      if (outer.x > cx + 15) {
+        anchor = "start";
+        lx = outer.x + 12;
+        ly = outer.y - ((totalLines - 1) * lineHeight) / 2 + 4;
+      } else if (outer.x < cx - 15) {
+        anchor = "end";
+        lx = outer.x - 12;
+        ly = outer.y - ((totalLines - 1) * lineHeight) / 2 + 4;
+      } else if (outer.y < cy) {
+        ly = outer.y - 12 - (totalLines - 1) * lineHeight;
+      } else {
+        ly = outer.y + 20;
+      }
+
+      var text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", lx.toFixed(1));
+      text.setAttribute("y", ly.toFixed(1));
+      text.setAttribute("font-family", "JetBrains Mono, ui-monospace, monospace");
       text.setAttribute("text-anchor", anchor);
-      text.textContent = ind.shortName + " (" + scores[ind.id] + ")";
+
+      nameLines.forEach(function (lineText, lineIdx) {
+        var nameSpan = document.createElementNS(svgNS, "tspan");
+        nameSpan.setAttribute("x", lx.toFixed(1));
+        if (lineIdx > 0) {
+          nameSpan.setAttribute("dy", String(lineHeight));
+        }
+        nameSpan.setAttribute("font-size", "11");
+        nameSpan.setAttribute("font-weight", "600");
+        nameSpan.setAttribute("fill", "#18181b");
+        nameSpan.textContent = lineText;
+        text.appendChild(nameSpan);
+      });
+
+      var scoreSpan = document.createElementNS(svgNS, "tspan");
+      scoreSpan.setAttribute("x", lx.toFixed(1));
+      scoreSpan.setAttribute("dy", String(lineHeight));
+      scoreSpan.setAttribute("font-size", "10.5");
+      scoreSpan.setAttribute("font-weight", "600");
+      scoreSpan.setAttribute("fill", "#7b1113");
+      scoreSpan.textContent = "(" + scores[ind.id] + ")";
+
+      text.appendChild(scoreSpan);
       radarEl.appendChild(text);
     });
 
