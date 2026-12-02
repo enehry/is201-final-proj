@@ -55,7 +55,7 @@ $$\text{Final Score}_i = \text{clamp}\!\left(50 + \sum_{v=1}^{6} \text{MainEffec
 
 ## 3. Rule-by-Rule Documentation (All 6 Decision Variables)
 
-Every rule follows the deterministic pattern: **IF** _(decision option)_ → **THEN** _(indicator changes)_ → **BECAUSE** _(evidence scope, course concepts, and modeling assumption)_.
+Every rule follows the explicit pattern: **IF** _(decision option)_ → **THEN** _(indicator changes)_ → **BECAUSE** _(evidence scope, course concepts, and modeling assumption)_.
 
 ### Variable 1 (`V1`): AI Detection Threshold
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Deterministic Rule Engine: IS 201 AI Content Moderation Ethics Simulator
+   Rule-Based Scoring Engine: IS 201 AI Content Moderation Ethics Simulator
    Pure calculation + dynamic ethical explanations (no AI-generated judgments)
    ========================================================================== */
 

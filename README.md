@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository contains a deterministic, rule-based Ethics Simulator built in plain HTML, CSS, and JavaScript for direct hosting on GitHub Pages with zero build steps. It models how six platform design decisions distribute ethical benefits and burdens across six independent indicators grounded in IS 201 pillars, empirical literature, and Philippine and international governance standards.
+This repository contains a rule-based Ethics Simulator built in plain HTML, CSS, and JavaScript for direct hosting on GitHub Pages with zero build steps. It models how six platform design decisions distribute ethical benefits and burdens across six independent indicators grounded in IS 201 pillars, empirical literature, and Philippine and international governance standards.
 
 > **Hypothetical Index Notice:** All `0–100` scores in this simulator are researcher-assigned, illustrative trade-off indices starting from a neutral baseline of `50`. Cited literature informs rule direction and rationale rather than exact numerical point values (`±5`, `±10`, `±15`, `±20`). Scores are not validated empirical predictions or platform KPIs.
 
@@ -61,7 +61,7 @@ Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible
 │   └── styles.css                       # Shared vanilla CSS design system (0px geometry)
 ├── js/
 │   ├── model-data.js                    # Canonical variables, indicators, rules, interactions & presets
-│   ├── engine.js                        # Deterministic scoring engine & explanation generator
+│   ├── engine.js                        # Rule-based scoring engine & explanation generator
 │   ├── simulator-ui.js                  # Interactive dashboard, radar SVG & rule traces
 │   └── model-page.js                    # Dynamic renderer for model.html tables & worked scenarios
 └── documents/

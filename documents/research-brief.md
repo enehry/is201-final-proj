@@ -7,7 +7,7 @@
 **Faculty-in-Charge:** Dr. Reinald Adrian Pugoy, Faculty of Information and Communication Studies (FICS), University of the Philippines Open University  
 **Scenario:** #10, Content Moderation (AI detection of misinformation, hate speech, and harmful content)  
 **Context Focus:** Social Media Platform Operating in the Philippines and Southeast Asia  
-**Purpose:** Establish a verified evidence base, course-concept alignment, and transparent hypothetical scoring methodology for a deterministic, rule-based Ethics Simulator.
+**Purpose:** Establish a verified evidence base, course-concept alignment, and transparent hypothetical scoring methodology for a rule-based Ethics Simulator.
 
 ---
 

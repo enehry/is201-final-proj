@@ -86,6 +86,31 @@
     presetGroupEl.appendChild(resetBtn);
   }
 
+  function createThumbSvg() {
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 20");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("aria-hidden", "true");
+
+    var poly = document.createElementNS(svgNS, "polygon");
+    poly.setAttribute("class", "thumb-body");
+    poly.setAttribute("points", "8,1 15,7 15,19 1,19 1,7");
+
+    var grip = document.createElementNS(svgNS, "line");
+    grip.setAttribute("class", "thumb-grip");
+    grip.setAttribute("x1", "8");
+    grip.setAttribute("y1", "9");
+    grip.setAttribute("x2", "8");
+    grip.setAttribute("y2", "15");
+
+    svg.appendChild(poly);
+    svg.appendChild(grip);
+    return svg;
+  }
+
   function renderVariables() {
     if (!varsEl) return;
     varsEl.innerHTML = "";
@@ -97,8 +122,9 @@
       var head = document.createElement("div");
       head.className = "var-head";
 
-      var title = document.createElement("div");
+      var title = document.createElement("label");
       title.className = "var-name";
+      title.setAttribute("for", "slider-" + v.id);
 
       var code = document.createElement("span");
       code.className = "var-code";
@@ -106,37 +132,114 @@
 
       title.appendChild(code);
       title.appendChild(document.createTextNode(v.name));
+
+      var currentReadout = document.createElement("span");
+      currentReadout.className = "var-current";
+      currentReadout.id = "current-" + v.id;
+
       head.appendChild(title);
+      head.appendChild(currentReadout);
 
       var desc = document.createElement("p");
       desc.className = "var-desc";
       desc.textContent = v.description;
 
-      var seg = document.createElement("div");
-      seg.className = "seg-group";
-      seg.setAttribute("role", "group");
-      seg.setAttribute("aria-label", v.name);
-      seg.dataset.var = v.id;
+      var sliderWrap = document.createElement("div");
+      sliderWrap.className = "radio-slider";
+      sliderWrap.dataset.var = v.id;
 
-      v.options.forEach(function (opt) {
+      var control = document.createElement("div");
+      control.className = "slider-control";
+
+      var count = v.options.length;
+      var maxIdx = count - 1;
+
+      var input = document.createElement("input");
+      input.type = "range";
+      input.className = "slider-input";
+      input.id = "slider-" + v.id;
+      input.min = "0";
+      input.max = String(maxIdx);
+      input.step = "1";
+      input.dataset.var = v.id;
+      input.setAttribute("aria-label", v.name);
+      input.addEventListener("input", function () {
+        var idx = Number(input.value);
+        var opt = v.options[idx];
+        if (!opt || state[v.id] === opt.id) return;
+        state[v.id] = opt.id;
+        render();
+      });
+
+      var ticks = document.createElement("div");
+      ticks.className = "slider-ticks";
+      ticks.setAttribute("aria-hidden", "true");
+
+      var trackWrap = document.createElement("div");
+      trackWrap.className = "slider-track-wrap";
+      trackWrap.setAttribute("aria-hidden", "true");
+
+      var rail = document.createElement("div");
+      rail.className = "slider-rail";
+
+      var fill = document.createElement("div");
+      fill.className = "slider-fill";
+      fill.id = "slider-fill-" + v.id;
+      rail.appendChild(fill);
+      trackWrap.appendChild(rail);
+
+      var labels = document.createElement("div");
+      labels.className = "slider-labels";
+      labels.dataset.count = String(count);
+
+      v.options.forEach(function (opt, idx) {
+        var pct = maxIdx > 0 ? (idx / maxIdx) * 100 : 0;
+
+        var tick = document.createElement("span");
+        tick.className = "slider-tick";
+        tick.dataset.var = v.id;
+        tick.dataset.idx = String(idx);
+        tick.style.left = pct + "%";
+        ticks.appendChild(tick);
+
+        var stop = document.createElement("span");
+        stop.className = "slider-stop";
+        stop.dataset.var = v.id;
+        stop.dataset.idx = String(idx);
+        stop.style.left = pct + "%";
+        trackWrap.appendChild(stop);
+
         var btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "seg-btn";
+        btn.className = "slider-label-btn";
         btn.dataset.var = v.id;
         btn.dataset.opt = opt.id;
-        btn.setAttribute("aria-pressed", state[v.id] === opt.id ? "true" : "false");
+        btn.dataset.idx = String(idx);
         btn.textContent = opt.label;
         btn.addEventListener("click", function () {
           if (state[v.id] === opt.id) return;
           state[v.id] = opt.id;
           render();
         });
-        seg.appendChild(btn);
+        labels.appendChild(btn);
       });
+
+      var thumb = document.createElement("div");
+      thumb.className = "slider-thumb";
+      thumb.id = "slider-thumb-" + v.id;
+      thumb.appendChild(createThumbSvg());
+      trackWrap.appendChild(thumb);
+
+      control.appendChild(input);
+      control.appendChild(ticks);
+      control.appendChild(trackWrap);
+
+      sliderWrap.appendChild(control);
+      sliderWrap.appendChild(labels);
 
       block.appendChild(head);
       block.appendChild(desc);
-      block.appendChild(seg);
+      block.appendChild(sliderWrap);
       varsEl.appendChild(block);
     });
   }
@@ -363,10 +466,44 @@
   }
 
   function render() {
-    // Update segmented button pressed state
-    document.querySelectorAll(".seg-btn").forEach(function (btn) {
-      var isPressed = state[btn.dataset.var] === btn.dataset.opt;
-      btn.setAttribute("aria-pressed", isPressed ? "true" : "false");
+    // Update discrete radio slider positions, ticks, stops, labels, and active readouts
+    Data.VARIABLES.forEach(function (v) {
+      var maxIdx = v.options.length - 1;
+      var activeIdx = v.options.findIndex(function (opt) { return opt.id === state[v.id]; });
+      if (activeIdx < 0) activeIdx = 0;
+      var activeOpt = v.options[activeIdx];
+      var pct = maxIdx > 0 ? (activeIdx / maxIdx) * 100 : 0;
+
+      var inputEl = document.getElementById("slider-" + v.id);
+      if (inputEl) {
+        inputEl.value = String(activeIdx);
+        inputEl.setAttribute("aria-valuetext", activeOpt.label);
+      }
+
+      var currentEl = document.getElementById("current-" + v.id);
+      if (currentEl) currentEl.textContent = activeOpt.shortLabel || activeOpt.label;
+
+      var fillEl = document.getElementById("slider-fill-" + v.id);
+      if (fillEl) fillEl.style.width = pct + "%";
+
+      var thumbEl = document.getElementById("slider-thumb-" + v.id);
+      if (thumbEl) thumbEl.style.left = pct + "%";
+
+      document.querySelectorAll('.slider-tick[data-var="' + v.id + '"]').forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.dataset.idx) === activeIdx);
+      });
+
+      document.querySelectorAll('.slider-stop[data-var="' + v.id + '"]').forEach(function (el) {
+        var idx = Number(el.dataset.idx);
+        el.classList.toggle("is-active", idx === activeIdx);
+        el.classList.toggle("is-passed", idx < activeIdx);
+      });
+
+      document.querySelectorAll('.slider-label-btn[data-var="' + v.id + '"]').forEach(function (btn) {
+        var isSelected = btn.dataset.opt === activeOpt.id;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      });
     });
 
     // Highlight active preset button if exact match
