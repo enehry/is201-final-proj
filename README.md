@@ -71,13 +71,17 @@ Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible
 
 ## Running Locally
 
-No package installation or build step is required. Open `index.html` directly in a browser, or start a local static server from the repository root:
+No package installation or build step is required. Open `index.html` directly in a browser, or start a local static preview server from the repository root using Node.js (or Python 3 as an alternative):
 
 ```bash
+# Using Node.js
+npx serve -l 8000
+
+# Or using Python 3 (built-in, if Node.js is not installed)
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`.
+Then visit `http://localhost:8000/`. These commands are only for local previewing; the site itself is 100% static HTML, CSS, and JavaScript and runs directly on GitHub Pages with no server.
 
 ## Verifying Model Logic
 
