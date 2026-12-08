@@ -39,15 +39,28 @@ This repository contains a rule-based Ethics Simulator built in plain HTML, CSS,
 - **I5:** Information Safety _(Safety & Integrity)_
 - **I6:** Privacy & Free Expression _(Digital Rights)_
 
-### Scoring Formula
+### Scoring Formula and 4-Tier Weight Scale
 
-Each indicator starts at `50`, adds active main effects once and each triggered interaction at most once, and clamps once to `[0, 100]`:
+Each indicator starts at a neutral baseline of `50` (giving symmetric room to move up or down), adds active main effects once and each triggered interaction at most once, and clamps once to `[0, 100]`:
 
 ```text
 Final Score_i = clamp(50 + sum(active main effects for i) + sum(active interactions for i), 0, 100)
 ```
 
-Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible minimum score across all six indicators is `60`, confirming that every configuration involves genuine trade-offs.
+**Why scores use fixed steps (`±5`, `±10`, `±15`, `±20`) instead of exact predictions:**
+
+- Ethical outcomes such as linguistic equity, due process, and occupational trauma exposure cannot be reduced to exact statistical forecasts. Cited studies, Philippine statutes, and international governance standards justify the **direction (`+` or `−`)** and **relative severity** of each rule, not exact point numbers.
+- Using four clean, discrete steps keeps every score change auditable and easy to compare by hand, avoiding false precision (such as arbitrary weights like `+7` or `−13`).
+- The dashboard reports six independent scores with equal visual weight and does not compute a single combined total, so gains on one value cannot hide losses on another.
+
+| Weight Tier | Point Shift | Assignment Criterion | Example in This Model |
+| :--- | ---: | :--- | :--- |
+| **Tier 1: Minor / Secondary** | `±5` | Indirect, modest, or secondary documented impact. | Server and storage overhead from Statement of Reasons audit logs (`−5` Environmental Sustainability). |
+| **Tier 2: Moderate** | `±10` | Clear, direct single-factor trade-off grounded in literature or governance standards. | Fully automated moderation removing human contextual review (`−10` Equity). |
+| **Tier 3: Major** | `±15` | Primary structural risk or protection central to the scenario. | Network and behavioral profiling raising RA 10173 privacy risks (`−15` Privacy & Free Expression). |
+| **Tier 4: Dominant** | `±20` | Single most decisive architectural driver modeled on an indicator. | Always-On Multimodal LLM vs. Lightweight Classifier (`−20` vs. `+20` Environmental Sustainability), reflecting Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio. |
+
+In addition to main effects, **five variable interactions** apply an extra Tier 2 (`±10`) or Tier 3 (`−15`) shift at most once when two specific choices occur together (such as `Aggressive Auto-Removal` paired with `English-Dominant` data triggering `Int 1: −15` Equity). Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible minimum score across all six indicators is `60`, confirming that every configuration involves genuine trade-offs. See [documents/model-rules-and-evidence.md](./documents/model-rules-and-evidence.md) for the full rule-by-rule rationale.
 
 ## Repository Structure
 
