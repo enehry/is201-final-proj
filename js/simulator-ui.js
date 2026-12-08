@@ -33,6 +33,11 @@
   var varsEl = document.getElementById("varsContainer");
   var indsEl = document.getElementById("indsContainer");
   var radarEl = document.getElementById("radarChart");
+  var dockGridEl = document.getElementById("dockGrid");
+  var dockIxMetaEl = document.getElementById("dockIxMeta");
+  var dockJumpLinkEl = document.getElementById("dockJumpLink");
+  var controlsPanelEl = document.getElementById("controlsPanel");
+  var dashboardPanelEl = document.getElementById("dashboardPanel");
   var whyEl = document.getElementById("whyList");
   var whoEl = document.getElementById("whoList");
   var tradeEl = document.getElementById("tradeSummary");
@@ -251,6 +256,7 @@
     Data.INDICATORS.forEach(function (ind) {
       var item = document.createElement("div");
       item.className = "ind-item";
+      item.id = "ind-item-" + ind.id;
 
       var top = document.createElement("div");
       top.className = "ind-top";
@@ -297,7 +303,7 @@
       var fill = document.createElement("div");
       fill.className = "ind-fill";
       fill.id = "fill-" + ind.id;
-      fill.style.backgroundColor = ind.color;
+      fill.style.backgroundColor = "var(--pillar-" + ind.id + ", " + ind.color + ")";
 
       track.appendChild(fill);
       track.appendChild(baseline);
@@ -311,6 +317,48 @@
       item.appendChild(trace);
       indsEl.appendChild(item);
     });
+  }
+
+  function buildMobileDock() {
+    if (!dockGridEl) return;
+    dockGridEl.innerHTML = "";
+
+    Data.INDICATORS.forEach(function (ind) {
+      var cell = document.createElement("a");
+      cell.className = "dock-cell";
+      cell.href = "#ind-item-" + ind.id;
+      cell.id = "dock-cell-" + ind.id;
+      cell.style.borderTopColor = "var(--pillar-" + ind.id + ", " + ind.color + ")";
+      cell.setAttribute("aria-label", ind.code + " " + ind.name);
+
+      var code = document.createElement("span");
+      code.className = "dock-code";
+      code.textContent = ind.code;
+
+      var val = document.createElement("span");
+      val.className = "dock-val";
+      val.id = "dock-val-" + ind.id;
+      val.textContent = "50";
+
+      cell.appendChild(code);
+      cell.appendChild(val);
+      dockGridEl.appendChild(cell);
+    });
+
+    if (dockJumpLinkEl && dashboardPanelEl && controlsPanelEl && "IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            dockJumpLinkEl.href = "#controlsPanel";
+            dockJumpLinkEl.textContent = "Controls";
+          } else {
+            dockJumpLinkEl.href = "#dashboardPanel";
+            dockJumpLinkEl.textContent = "Dashboard";
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(dashboardPanelEl);
+    }
   }
 
   function wrapLabel(text, maxChars) {
@@ -336,11 +384,11 @@
     var svgNS = "http://www.w3.org/2000/svg";
     radarEl.innerHTML = "";
 
-    var width = 420;
-    var height = 300;
-    var cx = 210;
-    var cy = 150;
-    var maxR = 96;
+    var width = 368;
+    var height = 276;
+    var cx = 184;
+    var cy = 138;
+    var maxR = 90;
     var lineHeight = 14;
     var count = Data.INDICATORS.length;
 
@@ -365,7 +413,7 @@
       var poly = document.createElementNS(svgNS, "polygon");
       poly.setAttribute("points", pts.join(" "));
       poly.setAttribute("fill", "none");
-      poly.setAttribute("stroke", ringVal === 50 ? "#a1a1aa" : "#e4e4e7");
+      poly.setAttribute("stroke", ringVal === 50 ? "var(--radar-ring-base)" : "var(--radar-ring)");
       poly.setAttribute("stroke-width", ringVal === 50 ? "1.2" : "1");
       if (ringVal === 50) {
         poly.setAttribute("stroke-dasharray", "3 3");
@@ -381,7 +429,7 @@
       line.setAttribute("y1", cy);
       line.setAttribute("x2", outer.x.toFixed(1));
       line.setAttribute("y2", outer.y.toFixed(1));
-      line.setAttribute("stroke", "#e4e4e7");
+      line.setAttribute("stroke", "var(--radar-ring)");
       line.setAttribute("stroke-width", "1");
       radarEl.appendChild(line);
 
@@ -420,7 +468,7 @@
         }
         nameSpan.setAttribute("font-size", "11");
         nameSpan.setAttribute("font-weight", "600");
-        nameSpan.setAttribute("fill", "#18181b");
+        nameSpan.setAttribute("fill", "var(--radar-label)");
         nameSpan.textContent = lineText;
         text.appendChild(nameSpan);
       });
@@ -430,14 +478,14 @@
       scoreSpan.setAttribute("dy", String(lineHeight));
       scoreSpan.setAttribute("font-size", "10.5");
       scoreSpan.setAttribute("font-weight", "600");
-      scoreSpan.setAttribute("fill", "#7b1113");
+      scoreSpan.setAttribute("fill", "var(--radar-score)");
       scoreSpan.textContent = "(" + scores[ind.id] + ")";
 
       text.appendChild(scoreSpan);
       radarEl.appendChild(text);
     });
 
-    // Active polygon (UP Maroon)
+    // Active polygon (UP Maroon / Dark-adapted crimson)
     var dataPts = Data.INDICATORS.map(function (ind, i) {
       var p = pointAt(i, scores[ind.id]);
       return p.x.toFixed(1) + "," + p.y.toFixed(1);
@@ -445,8 +493,8 @@
 
     var dataPoly = document.createElementNS(svgNS, "polygon");
     dataPoly.setAttribute("points", dataPts.join(" "));
-    dataPoly.setAttribute("fill", "rgba(123, 17, 19, 0.14)");
-    dataPoly.setAttribute("stroke", "#7b1113");
+    dataPoly.setAttribute("fill", "var(--radar-poly-fill)");
+    dataPoly.setAttribute("stroke", "var(--radar-poly-stroke)");
     dataPoly.setAttribute("stroke-width", "2");
     radarEl.appendChild(dataPoly);
 
@@ -458,8 +506,8 @@
       rect.setAttribute("y", (p.y - 2.5).toFixed(1));
       rect.setAttribute("width", "5");
       rect.setAttribute("height", "5");
-      rect.setAttribute("fill", "#7b1113");
-      rect.setAttribute("stroke", "#ffffff");
+      rect.setAttribute("fill", "var(--radar-poly-stroke)");
+      rect.setAttribute("stroke", "var(--bg)");
       rect.setAttribute("stroke-width", "1");
       radarEl.appendChild(rect);
     });
@@ -526,13 +574,24 @@
       if (scoreEl) scoreEl.textContent = String(score);
       if (fillEl) fillEl.style.width = score + "%";
 
+      var dockValEl = document.getElementById("dock-val-" + ind.id);
+      var dockCellEl = document.getElementById("dock-cell-" + ind.id);
+      if (dockValEl) dockValEl.textContent = String(score);
+
       if (deltaEl && prevScores && prevScores[ind.id] !== score) {
         var diff = score - prevScores[ind.id];
         deltaEl.textContent = (diff > 0 ? "\u25b2 +" : "\u25bc \u2212") + Math.abs(diff);
         deltaEl.className = "ind-delta show " + (diff > 0 ? "up" : "down");
+        if (dockCellEl) {
+          dockCellEl.classList.remove("is-up", "is-down");
+          dockCellEl.classList.add(diff > 0 ? "is-up" : "is-down");
+        }
         if (deltaTimers[ind.id]) clearTimeout(deltaTimers[ind.id]);
         deltaTimers[ind.id] = setTimeout(function () {
           deltaEl.classList.remove("show");
+          if (dockCellEl) {
+            dockCellEl.classList.remove("is-up", "is-down");
+          }
         }, 2400);
       }
 
@@ -561,6 +620,14 @@
         traceEl.appendChild(eqSpan);
       }
     });
+
+    if (dockIxMetaEl) {
+      var ixCount = result.triggeredInteractions.length;
+      dockIxMetaEl.textContent = ixCount === 1
+        ? "1 interaction active"
+        : ixCount + " interactions active";
+      dockIxMetaEl.classList.toggle("has-ix", ixCount > 0);
+    }
 
     prevScores = cloneState(result.scores);
     renderRadar(result.scores);
@@ -616,5 +683,6 @@
   renderPresets();
   renderVariables();
   buildIndicatorsSkeleton();
+  buildMobileDock();
   render();
 })();

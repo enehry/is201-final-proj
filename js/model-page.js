@@ -59,7 +59,9 @@
   function updateFilterButtons() {
     if (!filterBarEl) return;
     filterBarEl.querySelectorAll(".filter-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.dataset.varId === activeFilter);
+      var isActive = btn.dataset.varId === activeFilter;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
   }
 
@@ -74,6 +76,8 @@
         var tr = document.createElement("tr");
 
         var tdVar = document.createElement("td");
+        tdVar.className = "rm-var-cell";
+        tdVar.setAttribute("data-label", "Variable & Option");
         var codeLabel = document.createElement("span");
         codeLabel.className = "code-label";
         codeLabel.textContent = v.code;
@@ -91,20 +95,27 @@
         Data.INDICATORS.forEach(function (ind) {
           var td = document.createElement("td");
           var fmt = formatCellDelta(opt.effects[ind.id] || 0);
-          td.className = "num " + fmt.cls;
+          td.className = "num rm-delta-cell " + fmt.cls;
+          td.setAttribute("data-label", ind.code);
           td.textContent = fmt.text;
           tr.appendChild(td);
         });
 
         var tdEvi = document.createElement("td");
+        tdEvi.className = "rm-meta-cell";
+        tdEvi.setAttribute("data-label", "Supporting Evidence / Law");
         tdEvi.textContent = opt.evidence;
         tr.appendChild(tdEvi);
 
         var tdConcepts = document.createElement("td");
+        tdConcepts.className = "rm-meta-cell";
+        tdConcepts.setAttribute("data-label", "IS 201 Concepts");
         tdConcepts.textContent = opt.concepts;
         tr.appendChild(tdConcepts);
 
         var tdAssume = document.createElement("td");
+        tdAssume.className = "rm-meta-cell";
+        tdAssume.setAttribute("data-label", "Rule-Specific Assumption");
         tdAssume.textContent = opt.assumption;
         tr.appendChild(tdAssume);
 
@@ -126,6 +137,7 @@
       var tr = document.createElement("tr");
 
       var tdName = document.createElement("td");
+      tdName.setAttribute("data-label", "Interaction & Tier");
       var tierLabel = document.createElement("span");
       tierLabel.className = "tier-tag" + (ix.tier === "Major" ? " major" : "");
       tierLabel.textContent = ix.code + " (" + ix.tier + ")";
@@ -137,30 +149,36 @@
       tr.appendChild(tdName);
 
       var tdPair = document.createElement("td");
+      tdPair.setAttribute("data-label", "Variable Pair");
       tdPair.textContent = ix.pairLabel;
       tr.appendChild(tdPair);
 
       var tdCond = document.createElement("td");
       tdCond.className = "mono";
       tdCond.style.fontSize = "12px";
+      tdCond.setAttribute("data-label", "Trigger Condition");
       tdCond.textContent = ix.conditionText;
       tr.appendChild(tdCond);
 
       var tdDelta = document.createElement("td");
       var fmt = formatCellDelta(ix.delta);
       tdDelta.className = "num " + fmt.cls;
+      tdDelta.setAttribute("data-label", "Extra Effect");
       tdDelta.textContent = indNameById[ix.indicator] + " (" + fmt.text + ")";
       tr.appendChild(tdDelta);
 
       var tdEvi = document.createElement("td");
+      tdEvi.setAttribute("data-label", "Evidence & Reasoning");
       tdEvi.textContent = ix.evidence;
       tr.appendChild(tdEvi);
 
       var tdConcepts = document.createElement("td");
+      tdConcepts.setAttribute("data-label", "IS 201 Concepts");
       tdConcepts.textContent = ix.concepts;
       tr.appendChild(tdConcepts);
 
       var tdAssume = document.createElement("td");
+      tdAssume.setAttribute("data-label", "Rule-Specific Assumption");
       tdAssume.textContent = ix.assumption;
       tr.appendChild(tdAssume);
 
@@ -203,7 +221,7 @@
       tableWrap.className = "table-wrap";
 
       var table = document.createElement("table");
-      table.className = "data-table";
+      table.className = "data-table responsive-stack worked-table";
       table.innerHTML =
         "<thead><tr>" +
         "<th>Indicator</th>" +
@@ -217,15 +235,18 @@
         var tr = document.createElement("tr");
 
         var tdInd = document.createElement("td");
+        tdInd.setAttribute("data-label", "Indicator");
         tdInd.innerHTML = "<strong>" + ind.code + ": " + ind.name + "</strong>";
 
         var tdBase = document.createElement("td");
         tdBase.className = "num";
+        tdBase.setAttribute("data-label", "Baseline");
         tdBase.textContent = String(Data.BASELINE);
 
         var tdSteps = document.createElement("td");
         tdSteps.className = "mono";
         tdSteps.style.fontSize = "12px";
+        tdSteps.setAttribute("data-label", "Main Effects & Interactions");
         var parts = res.traces[ind.id].map(function (t) {
           var sign = t.delta > 0 ? "+" + t.delta : "\u2212" + Math.abs(t.delta);
           return sign + " (" + t.label + ")";
@@ -234,6 +255,7 @@
 
         var tdFinal = document.createElement("td");
         tdFinal.className = "num";
+        tdFinal.setAttribute("data-label", "Raw → Final");
         var raw = res.raw[ind.id];
         var fin = res.scores[ind.id];
         tdFinal.innerHTML = raw !== fin
@@ -266,6 +288,7 @@
   }
 
   renderFilterBar();
+  updateFilterButtons();
   renderRuleTable();
   renderInteractions();
   renderWorkedExamples();

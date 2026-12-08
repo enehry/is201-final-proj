@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="./js/theme.js"></script>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
           <span class="brand-sub">University of the Philippines, Computer Ethics</span>
         </span>
       </a>
-      <nav aria-label="Primary Navigation">
+      <nav id="primaryNav" class="site-nav-wrap" aria-label="Primary Navigation">
         <ul class="site-nav">
           <li><a href="./index.html">Home</a></li>
           <li><a href="./simulator.html">Simulator</a></li>
@@ -32,6 +33,27 @@
           <li><a href="./references.html">References &amp; Info</a></li>
         </ul>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to VS Code dark mode">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a6 6 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/>
+          </svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="5.25" y="5.25" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 1.5V3.5M8 12.5V14.5M1.5 8H3.5M12.5 8H14.5M3.4 3.4L4.8 4.8M11.2 11.2L12.6 12.6M12.6 3.4L11.2 4.8M4.8 11.2L3.4 12.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg class="nav-toggle-icon icon-menu" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+          <svg class="nav-toggle-icon icon-close" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -58,7 +80,7 @@
         </div>
 
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table responsive-stack">
             <thead>
               <tr>
                 <th>Weight Tier</th>
@@ -69,28 +91,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="tier-tag">Tier 1: Minor / Secondary</span></td>
-                <td class="num"><code>±5</code></td>
-                <td>Indirect, modest, or secondary documented impact.</td>
-                <td>Extra server and storage overhead from Statement of Reasons audit logs (<code>−5</code> Env. Sustainability).</td>
+                <td data-label="Weight Tier"><span class="tier-tag">Tier 1: Minor / Secondary</span></td>
+                <td data-label="Point Shift" class="num"><code>±5</code></td>
+                <td data-label="Illustrative Assignment Criterion">Indirect, modest, or secondary documented impact.</td>
+                <td data-label="Example in This Model">Extra server and storage overhead from Statement of Reasons audit logs (<code>−5</code> Env. Sustainability).</td>
               </tr>
               <tr>
-                <td><span class="tier-tag">Tier 2: Moderate</span></td>
-                <td class="num"><code>±10</code></td>
-                <td>Clear, direct single-factor trade-off grounded in literature or governance standards.</td>
-                <td>Fully automated moderation removing human contextual checks (<code>−10</code> Equity).</td>
+                <td data-label="Weight Tier"><span class="tier-tag">Tier 2: Moderate</span></td>
+                <td data-label="Point Shift" class="num"><code>±10</code></td>
+                <td data-label="Illustrative Assignment Criterion">Clear, direct single-factor trade-off grounded in literature or governance standards.</td>
+                <td data-label="Example in This Model">Fully automated moderation removing human contextual checks (<code>−10</code> Equity).</td>
               </tr>
               <tr>
-                <td><span class="tier-tag major">Tier 3: Major</span></td>
-                <td class="num"><code>±15</code></td>
-                <td>Primary structural risk or protection central to the scenario's ethical tension.</td>
-                <td>Network and behavioral profiling raising RA 10173 privacy risks (<code>−15</code> Privacy &amp; Speech).</td>
+                <td data-label="Weight Tier"><span class="tier-tag major">Tier 3: Major</span></td>
+                <td data-label="Point Shift" class="num"><code>±15</code></td>
+                <td data-label="Illustrative Assignment Criterion">Primary structural risk or protection central to the scenario's ethical tension.</td>
+                <td data-label="Example in This Model">Network and behavioral profiling raising RA 10173 privacy risks (<code>−15</code> Privacy &amp; Speech).</td>
               </tr>
               <tr>
-                <td><span class="tier-tag dominant">Tier 4: Dominant</span></td>
-                <td class="num"><code>±20</code></td>
-                <td>Single most decisive architectural driver modeled on an indicator.</td>
-                <td>Always-On Multimodal LLM vs. Lightweight Classifier (<code>−20</code> vs. <code>+20</code> Env. Sustainability), reflecting Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio.</td>
+                <td data-label="Weight Tier"><span class="tier-tag dominant">Tier 4: Dominant</span></td>
+                <td data-label="Point Shift" class="num"><code>±20</code></td>
+                <td data-label="Illustrative Assignment Criterion">Single most decisive architectural driver modeled on an indicator.</td>
+                <td data-label="Example in This Model">Always-On Multimodal LLM vs. Lightweight Classifier (<code>−20</code> vs. <code>+20</code> Env. Sustainability), reflecting Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio.</td>
               </tr>
             </tbody>
           </table>
@@ -108,7 +130,7 @@
         </div>
 
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table responsive-stack">
             <thead>
               <tr>
                 <th>Indicator</th>
@@ -119,40 +141,40 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
-                <td>Equity &amp; Social Justice</td>
-                <td>Relative parity across English, Taglish, Cebuano, and minority speakers with low disparate error rates.</td>
-                <td>Non-English and marginalized communities face disproportionate wrongful takedowns or missed abuse.</td>
+                <td data-label="Indicator"><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
+                <td data-label="Course Pillar">Equity &amp; Social Justice</td>
+                <td data-label="Scope &amp; High Score (Near 100)">Relative parity across English, Taglish, Cebuano, and minority speakers with low disparate error rates.</td>
+                <td data-label="Low Score (Near 0)">Non-English and marginalized communities face disproportionate wrongful takedowns or missed abuse.</td>
               </tr>
               <tr>
-                <td><strong>I2: Governance &amp; Due Process</strong></td>
-                <td>Technology Governance</td>
-                <td>Clear notices, factor-level explainability, public transparency records, and meaningful human appeals.</td>
-                <td>Opaque takedowns, rubber-stamp oversight without override authority, and obstructed appeal paths.</td>
+                <td data-label="Indicator"><strong>I2: Governance &amp; Due Process</strong></td>
+                <td data-label="Course Pillar">Technology Governance</td>
+                <td data-label="Scope &amp; High Score (Near 100)">Clear notices, factor-level explainability, public transparency records, and meaningful human appeals.</td>
+                <td data-label="Low Score (Near 0)">Opaque takedowns, rubber-stamp oversight without override authority, and obstructed appeal paths.</td>
               </tr>
               <tr>
-                <td><strong>I3: Environmental Sustainability</strong></td>
-                <td>Sustainability (Ecological)</td>
-                <td>Composite directional index combining non-interchangeable subdimensions: inference electricity, grid-dependent carbon emissions, and direct/indirect freshwater consumption.</td>
-                <td>Heavy continuous electricity and evaporative cooling water demand from platform-wide LLM inference.</td>
+                <td data-label="Indicator"><strong>I3: Environmental Sustainability</strong></td>
+                <td data-label="Course Pillar">Sustainability (Ecological)</td>
+                <td data-label="Scope &amp; High Score (Near 100)">Composite directional index combining non-interchangeable subdimensions: inference electricity, grid-dependent carbon emissions, and direct/indirect freshwater consumption.</td>
+                <td data-label="Low Score (Near 0)">Heavy continuous electricity and evaporative cooling water demand from platform-wide LLM inference.</td>
               </tr>
               <tr>
-                <td><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
-                <td>Sustainability (Labor Exposure)</td>
-                <td><strong>Scoped strictly to psychological exposure risk</strong> from graphic/toxic queues (does not capture BPO job displacement from automation).</td>
-                <td>Acute secondary trauma exposure, emotional exhaustion, and PTSD symptom risk under surging queues.</td>
+                <td data-label="Indicator"><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
+                <td data-label="Course Pillar">Sustainability (Labor Exposure)</td>
+                <td data-label="Scope &amp; High Score (Near 100)"><strong>Scoped strictly to psychological exposure risk</strong> from graphic/toxic queues (does not capture BPO job displacement from automation).</td>
+                <td data-label="Low Score (Near 0)">Acute secondary trauma exposure, emotional exhaustion, and PTSD symptom risk under surging queues.</td>
               </tr>
               <tr>
-                <td><strong>I5: Information Safety</strong></td>
-                <td>Safety &amp; Integrity</td>
-                <td>Strong relative mitigation of hate speech, graphic harm, and coordinated deceptive networks.</td>
-                <td>Harmful content and organized disinformation campaigns spread largely unchecked.</td>
+                <td data-label="Indicator"><strong>I5: Information Safety</strong></td>
+                <td data-label="Course Pillar">Safety &amp; Integrity</td>
+                <td data-label="Scope &amp; High Score (Near 100)">Strong relative mitigation of hate speech, graphic harm, and coordinated deceptive networks.</td>
+                <td data-label="Low Score (Near 0)">Harmful content and organized disinformation campaigns spread largely unchecked.</td>
               </tr>
               <tr>
-                <td><strong>I6: Privacy &amp; Free Expression</strong></td>
-                <td>Digital Rights</td>
-                <td>Composite index grouping informational privacy (RA 10173 principles) and legitimate speech, dissent, and copyright fair use (RA 8293 Sec. 185); subdimensions may diverge in practice.</td>
-                <td>Opaque behavioral profiling, heightened RA 10173 compliance risks, speech chilling, and heavy wrongful removals.</td>
+                <td data-label="Indicator"><strong>I6: Privacy &amp; Free Expression</strong></td>
+                <td data-label="Course Pillar">Digital Rights</td>
+                <td data-label="Scope &amp; High Score (Near 100)">Composite index grouping informational privacy (RA 10173 principles) and legitimate speech, dissent, and copyright fair use (RA 8293 Sec. 185); subdimensions may diverge in practice.</td>
+                <td data-label="Low Score (Near 0)">Opaque behavioral profiling, heightened RA 10173 compliance risks, speech chilling, and heavy wrongful removals.</td>
               </tr>
             </tbody>
           </table>
@@ -172,7 +194,7 @@
         <div class="filter-bar" id="ruleFilterBar" role="group" aria-label="Filter rules by variable"></div>
 
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table rule-matrix-table">
             <thead>
               <tr>
                 <th>Variable &amp; Option</th>
@@ -203,7 +225,7 @@
         </div>
 
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table responsive-stack interactions-table">
             <thead>
               <tr>
                 <th>Interaction &amp; Tier</th>
@@ -233,7 +255,7 @@
         <div id="workedExamplesContainer"></div>
 
         <div class="table-wrap table-wrap-spaced">
-          <table class="data-table">
+          <table class="data-table responsive-stack stats-table">
             <thead>
               <tr>
                 <th>Indicator across 324 Combinations</th>
@@ -245,46 +267,46 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
-                <td class="num">0</td>
-                <td class="num">90</td>
-                <td class="num">46.8</td>
-                <td>Full range; responds strongly to language coverage and threshold interaction.</td>
+                <td data-label="Indicator"><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
+                <td data-label="Min" class="num">0</td>
+                <td data-label="Max" class="num">90</td>
+                <td data-label="Mean" class="num">46.8</td>
+                <td data-label="Range Behavior">Full range; responds strongly to language coverage and threshold interaction.</td>
               </tr>
               <tr>
-                <td><strong>I2: Governance &amp; Due Process</strong></td>
-                <td class="num">0</td>
-                <td class="num">100</td>
-                <td class="num">53.9</td>
-                <td>Full range; rewards explainable human oversight and penalizes opaque automation.</td>
+                <td data-label="Indicator"><strong>I2: Governance &amp; Due Process</strong></td>
+                <td data-label="Min" class="num">0</td>
+                <td data-label="Max" class="num">100</td>
+                <td data-label="Mean" class="num">53.9</td>
+                <td data-label="Range Behavior">Full range; rewards explainable human oversight and penalizes opaque automation.</td>
               </tr>
               <tr>
-                <td><strong>I3: Environmental Sustainability</strong></td>
-                <td class="num">0</td>
-                <td class="num">85</td>
-                <td class="num">45.6</td>
-                <td>Reflects Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio and multi-pass routing.</td>
+                <td data-label="Indicator"><strong>I3: Environmental Sustainability</strong></td>
+                <td data-label="Min" class="num">0</td>
+                <td data-label="Max" class="num">85</td>
+                <td data-label="Mean" class="num">45.6</td>
+                <td data-label="Range Behavior">Reflects Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio and multi-pass routing.</td>
               </tr>
               <tr>
-                <td><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
-                <td class="num">20</td>
-                <td class="num">80</td>
-                <td class="num">55.8</td>
-                <td>Tracks BPO graphic-queue exposure and proactive queue surges (excludes automation job-displacement risk).</td>
+                <td data-label="Indicator"><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
+                <td data-label="Min" class="num">20</td>
+                <td data-label="Max" class="num">80</td>
+                <td data-label="Mean" class="num">55.8</td>
+                <td data-label="Range Behavior">Tracks BPO graphic-queue exposure and proactive queue surges (excludes automation job-displacement risk).</td>
               </tr>
               <tr>
-                <td><strong>I5: Information Safety</strong></td>
-                <td class="num">0</td>
-                <td class="num">100</td>
-                <td class="num">63.6</td>
-                <td>Full range; trades off directly against privacy and linguistic equity.</td>
+                <td data-label="Indicator"><strong>I5: Information Safety</strong></td>
+                <td data-label="Min" class="num">0</td>
+                <td data-label="Max" class="num">100</td>
+                <td data-label="Mean" class="num">63.6</td>
+                <td data-label="Range Behavior">Full range; trades off directly against privacy and linguistic equity.</td>
               </tr>
               <tr>
-                <td><strong>I6: Privacy &amp; Free Expression</strong></td>
-                <td class="num">0</td>
-                <td class="num">100</td>
-                <td class="num">47.9</td>
-                <td>Full range; tracks profiling proportionality, RA 10173 compliance risks, and speech chilling.</td>
+                <td data-label="Indicator"><strong>I6: Privacy &amp; Free Expression</strong></td>
+                <td data-label="Min" class="num">0</td>
+                <td data-label="Max" class="num">100</td>
+                <td data-label="Mean" class="num">47.9</td>
+                <td data-label="Range Behavior">Full range; tracks profiling proportionality, RA 10173 compliance risks, and speech chilling.</td>
               </tr>
             </tbody>
           </table>
@@ -350,6 +372,7 @@
     </div>
   </footer>
 
+  <script src="./js/nav.js"></script>
   <script src="./js/model-data.js"></script>
   <script src="./js/engine.js"></script>
   <script src="./js/model-page.js"></script>
