@@ -636,7 +636,7 @@ p:last-child {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: center;
 }
 
 .member-list {
