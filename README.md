@@ -70,6 +70,7 @@ In addition to main effects, **five variable interactions** apply an extra Tier 
 ├── simulator.html                       # Page 2: Interactive simulator
 ├── model.html                           # Page 3: Rules, interactions & worked examples
 ├── references.html                      # Page 4: APA 7 references, AI use & contributions
+├── favicon.svg                          # Sharp 0px UP Maroon "IS 201" browser tab icon
 ├── css/
 │   └── styles.css                       # Shared vanilla CSS design system (0px geometry, responsive layout, Light & VS Code Dark+)
 ├── js/
