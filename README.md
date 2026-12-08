@@ -13,7 +13,7 @@ This repository contains a rule-based Ethics Simulator built in plain HTML, CSS,
 ## Website Pages
 
 1. **[index.html](./index.html) (Home):** Project overview, team details, Philippine and Southeast Asian context, affected stakeholders, and recorded presentation embed.
-2. **[simulator.html](./simulator.html) (Interactive Simulator):** Six decision variables (`324` total configurations), three contrasting presets, six independent `0–100` consequence indicators with a live six-axis SVG radar chart, inline arithmetic traces, triggered interaction alerts, stakeholder analysis, and dynamic mapping to four ethical lenses (Consequentialism, Deontology, Virtue Ethics, and Justice & Fairness).
+2. **[simulator.html](./simulator.html) (Interactive Simulator):** Six decision variables (`324` total configurations), three contrasting presets, six independent `0–100` consequence indicators with a live six-axis SVG radar chart, inline arithmetic traces, a live bottom score dock on mobile/tablet viewports, triggered interaction alerts, stakeholder analysis, and dynamic mapping to four ethical lenses (Consequentialism, Deontology, Virtue Ethics, and Justice & Fairness).
 3. **[model.html](./model.html) (How the Model Works):** Evidence-Informed Hypothetical Scoring Framework, filterable 16-rule main-effect matrix, all five variable interactions with explicit workflow mechanisms, worked scenarios (Presets A, B, and C), 324-combination range summary, and model-wide assumptions and limitations.
 4. **[references.html](./references.html) (References & Info):** Complete APA 7 bibliography (`30` verified academic, testimony, statutory, and governance references with links/DOIs), Declaration of AI Use, and Who Did What contribution table.
 
@@ -58,11 +58,13 @@ Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible
 ├── model.html                           # Page 3: Rules, interactions & worked examples
 ├── references.html                      # Page 4: APA 7 references, AI use & contributions
 ├── css/
-│   └── styles.css                       # Shared vanilla CSS design system (0px geometry)
+│   └── styles.css                       # Shared vanilla CSS design system (0px geometry, responsive layout, Light & VS Code Dark+)
 ├── js/
+│   ├── theme.js                         # Light / VS Code Dark+ theme switcher & localStorage persistence
+│   ├── nav.js                           # Responsive mobile navigation drawer (<= 860px)
 │   ├── model-data.js                    # Canonical variables, indicators, rules, interactions & presets
 │   ├── engine.js                        # Rule-based scoring engine & explanation generator
-│   ├── simulator-ui.js                  # Interactive dashboard, radar SVG & rule traces
+│   ├── simulator-ui.js                  # Interactive dashboard, mobile score dock, radar SVG & rule traces
 │   └── model-page.js                    # Dynamic renderer for model.html tables & worked scenarios
 └── documents/
     ├── research-brief.md                # Verified evidence base, architecture summary & APA 7 references
