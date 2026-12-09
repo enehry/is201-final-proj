@@ -393,6 +393,11 @@
     var count = Data.INDICATORS.length;
 
     radarEl.setAttribute("viewBox", "0 0 " + width + " " + height);
+    radarEl.setAttribute("role", "img");
+    radarEl.setAttribute("aria-label", "Radar chart of the six indicator scores (0 to 100, baseline 50): " +
+      Data.INDICATORS.map(function (ind) {
+        return ind.code + " " + ind.name + " " + scores[ind.id];
+      }).join(", ") + ".");
 
     function pointAt(idx, value) {
       var angle = -Math.PI / 2 + (idx * 2 * Math.PI) / count;
@@ -654,6 +659,35 @@
             li.appendChild(tag);
             li.appendChild(titleEl);
             li.appendChild(pEl);
+          } else if (item.isOption) {
+            li.className = "opt-item";
+            var optTitle = document.createElement("strong");
+            optTitle.textContent = item.code + " " + item.title;
+            li.appendChild(optTitle);
+            if (item.effects.length === 0) {
+              var refEl = document.createElement("span");
+              refEl.className = "effect-note";
+              refEl.textContent = item.text;
+              li.appendChild(refEl);
+            } else {
+              var effList = document.createElement("ul");
+              effList.className = "effect-list";
+              item.effects.forEach(function (e) {
+                var effLi = document.createElement("li");
+                var deltaEl = document.createElement("span");
+                deltaEl.className = "effect-delta " + (e.delta > 0 ? "trace-pos" : "trace-neg");
+                deltaEl.textContent = e.shortName + " " + formatSigned(e.delta);
+                effLi.appendChild(deltaEl);
+                if (e.note) {
+                  var noteEl = document.createElement("span");
+                  noteEl.className = "effect-note";
+                  noteEl.textContent = e.note;
+                  effLi.appendChild(noteEl);
+                }
+                effList.appendChild(effLi);
+              });
+              li.appendChild(effList);
+            }
           } else {
             li.textContent = item.text;
           }

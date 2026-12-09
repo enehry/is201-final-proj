@@ -12,6 +12,18 @@
   var ruleBodyEl = document.getElementById("ruleTableBody");
   var interactionsBodyEl = document.getElementById("interactionsTableBody");
   var workedEl = document.getElementById("workedExamplesContainer");
+  var statsBodyEl = document.getElementById("statsTableBody");
+  var bestMinEl = document.getElementById("bestMinScore");
+
+  // Short qualitative description per indicator for the stats table.
+  var RANGE_BEHAVIOR = {
+    eq: "Responds most to language coverage and the threshold × language interaction (Int 1).",
+    gov: "Rewards explainable human oversight (Int 2) and penalizes opaque automation.",
+    env: "Driven by model architecture, reflecting Luccioni et al.'s (2024) 23.5× generation vs. classification energy ratio, plus multi-pass routing (Int 5).",
+    mod: "Tracks BPO graphic-queue exposure and proactive queue surges (excludes automation job-displacement risk).",
+    saf: "Trades off directly against privacy and linguistic equity.",
+    priv: "Tracks profiling proportionality, RA 10173 compliance risks, and speech chilling."
+  };
 
   var activeFilter = "all";
 
@@ -100,6 +112,34 @@
           td.textContent = fmt.text;
           tr.appendChild(td);
         });
+
+        var tdNotes = document.createElement("td");
+        tdNotes.className = "rm-meta-cell";
+        tdNotes.setAttribute("data-label", "Why Each Effect");
+        var notes = opt.effectNotes || {};
+        var noteList = document.createElement("ul");
+        noteList.className = "rm-effect-notes";
+        Data.INDICATORS.forEach(function (ind) {
+          var val = opt.effects[ind.id] || 0;
+          if (!val) return;
+          var li = document.createElement("li");
+          var d = document.createElement("span");
+          var f = formatCellDelta(val);
+          d.className = "effect-delta " + f.cls;
+          d.textContent = ind.code + " " + f.text;
+          li.appendChild(d);
+          var n = document.createElement("span");
+          n.className = "effect-note";
+          n.textContent = notes[ind.id] || "No per-effect note yet.";
+          li.appendChild(n);
+          noteList.appendChild(li);
+        });
+        if (noteList.children.length) {
+          tdNotes.appendChild(noteList);
+        } else {
+          tdNotes.textContent = "Reference option: no shift from baseline.";
+        }
+        tr.appendChild(tdNotes);
 
         var tdEvi = document.createElement("td");
         tdEvi.className = "rm-meta-cell";
@@ -287,9 +327,77 @@
     });
   }
 
+  // Exhaustive range statistics over every combination, computed with the
+  // same engine as the simulator so the numbers always match it.
+  function renderStats() {
+    if (!statsBodyEl && !bestMinEl) return;
+    var states = [{}];
+    Data.VARIABLES.forEach(function (v) {
+      var next = [];
+      states.forEach(function (st) {
+        v.options.forEach(function (o) {
+          var copy = {};
+          Object.keys(st).forEach(function (k) { copy[k] = st[k]; });
+          copy[v.id] = o.id;
+          next.push(copy);
+        });
+      });
+      states = next;
+    });
+
+    var stats = {};
+    Data.INDICATORS.forEach(function (ind) {
+      stats[ind.id] = { min: Infinity, max: -Infinity, sum: 0 };
+    });
+    var bestMin = -Infinity;
+    states.forEach(function (st) {
+      var res = Engine.evaluate(st);
+      var minHere = Infinity;
+      Data.INDICATORS.forEach(function (ind) {
+        var sc = res.scores[ind.id];
+        var s = stats[ind.id];
+        if (sc < s.min) s.min = sc;
+        if (sc > s.max) s.max = sc;
+        s.sum += sc;
+        if (sc < minHere) minHere = sc;
+      });
+      if (minHere > bestMin) bestMin = minHere;
+    });
+
+    if (bestMinEl) bestMinEl.textContent = String(bestMin);
+    if (!statsBodyEl) return;
+    statsBodyEl.innerHTML = "";
+    Data.INDICATORS.forEach(function (ind) {
+      var s = stats[ind.id];
+      var tr = document.createElement("tr");
+      var cells = [
+        ["Indicator", null, ind.code + ": " + ind.name, true],
+        ["Min", "num", String(s.min)],
+        ["Max", "num", String(s.max)],
+        ["Mean", "num", (s.sum / states.length).toFixed(1)],
+        ["Range Behavior", null, RANGE_BEHAVIOR[ind.id] || ""]
+      ];
+      cells.forEach(function (c) {
+        var td = document.createElement("td");
+        td.setAttribute("data-label", c[0]);
+        if (c[1]) td.className = c[1];
+        if (c[3]) {
+          var strong = document.createElement("strong");
+          strong.textContent = c[2];
+          td.appendChild(strong);
+        } else {
+          td.textContent = c[2];
+        }
+        tr.appendChild(td);
+      });
+      statsBodyEl.appendChild(tr);
+    });
+  }
+
   renderFilterBar();
   updateFilterButtons();
   renderRuleTable();
   renderInteractions();
   renderWorkedExamples();
+  renderStats();
 })();
