@@ -170,7 +170,7 @@
           : "Strains duties to users: opaque rules, missing human appeals, or behavioral profiling infringe rights regardless of efficiency.",
         virtue: state.v4 === "sor" && state.v2 === "multilingual"
           ? "Reflects professional honesty about AI limits and direct care for local language communities."
-          : "Tests professional competence and honesty. Deploying biased or opaque tools puts convenience ahead of the public interest (IEEE-CS/ACM Code).",
+          : "Tests professional competence and honesty. Deploying biased or opaque tools puts convenience ahead of the public interest (ACM/IEEE-CS SE Code, 1999).",
         justice: scores.eq >= 70
           ? "Distributes moderation accuracy more fairly across Philippine languages (Equity " + scores.eq + "), though check who bears labor/compute burdens."
           : "Unequal burden distribution (Equity " + scores.eq + "): high overall accuracy masks disproportionate false positives on non-English speakers."

@@ -80,11 +80,10 @@
   ];
 
   /* --------------------------------------------------------------------------
-     PROPOSED WEIGHT CHANGES (review/improvements branch)
-     Every changed effect carries a "CHANGE Cn" comment with its previous value.
-     Cn ids match PROPOSED_MODEL_CHANGES.md. To revert a single change, restore
-     the "was" value shown in the comment. effectNotes holds a one-line reason
-     for each nonzero effect, keyed by indicator id (optional field).
+     MODEL WEIGHTS AND EFFECT NOTES
+     Canonical main-effect weights (see CHANGELOG.md for revision history).
+     effectNotes holds a one-line reason for each nonzero effect, keyed by
+     indicator id (optional field).
      -------------------------------------------------------------------------- */
   const VARIABLES = [
     {
@@ -97,7 +96,6 @@
           id: "lenient",
           label: "Lenient",
           shortLabel: "Lenient",
-          // CHANGE C11: env was +5. C13: saf was -15.
           effects: { eq: 5, gov: 0, env: 0, mod: 5, saf: -10, priv: 15 },
           effectNotes: {
             eq: "Higher cutoffs mean fewer wrongful removals of non-standard dialect speech (Sap et al., 2019).",
@@ -113,7 +111,6 @@
           id: "balanced",
           label: "Balanced",
           shortLabel: "Balanced",
-          // CHANGE C1: now the reference option (all zeros). Was gov +5, saf +5.
           effects: { eq: 0, gov: 0, env: 0, mod: 0, saf: 0, priv: 0 },
           effectNotes: {},
           evidence: "NIST AI RMF 1.0 (NIST, 2023) voluntary risk-proportionate controls; Duty of Care (Topic 4).",
@@ -124,16 +121,15 @@
           id: "aggressive",
           label: "Aggressive Auto-Removal",
           shortLabel: "Aggressive",
-          // CHANGE C10: eq was -10. C11: env was -5. C13: saf was +15.
           effects: { eq: -5, gov: -5, env: 0, mod: -5, saf: 10, priv: -15 },
           effectNotes: {
             eq: "Lower cutoffs raise false positives on non-standard dialects (Sap et al., 2019); the compounded English-only case is carried by Int 1.",
             gov: "More automated removals issued without the human review the Santa Clara Principles 2.0 (2021) call for.",
             mod: "The lower borderline cutoff routes more items into human review queues.",
             saf: "More harmful posts cross the removal cutoff and are taken down.",
-            priv: "Satire, journalism, and local idioms are removed more often, chilling legitimate speech."
+            priv: "Classifiers confuse non-hateful offensive language, satire, and local idioms with hate speech, chilling legitimate speech (Davidson et al., 2017)."
           },
-          evidence: "Sap et al. (2019) non-standard dialect false-positive risk (US AAE context motivating local testing); Santa Clara Principles 2.0 (2021); Topic 4 Availability.",
+          evidence: "Davidson et al. (2017) offensive-language vs. hate-speech false positives; Sap et al. (2019) non-standard dialect false-positive risk (US AAE context motivating local testing); Santa Clara Principles 2.0 (2021); Topic 4 Availability.",
           concepts: "Topic 2 (Consequentialism vs. Rights), Topic 4 (Availability)",
           assumption: "Assumes automated classifiers misread satire, journalism, and local idioms, and that an aggressive posture lowers both removal and borderline escalation cutoffs."
         }
@@ -149,15 +145,14 @@
           id: "english",
           label: "English-Dominant",
           shortLabel: "English-Only",
-          // CHANGE C5: gov was -5. C13: saf was -10.
           effects: { eq: -15, gov: 0, env: 5, mod: 0, saf: -5, priv: -5 },
           effectNotes: {
-            eq: "Philippine-language speech is misclassified more often when training data are English-dominant (Sap et al., 2019; Haugen, 2021; Popli, 2021).",
-            env: "Hypothesis: a single-language model needs less capacity and inference compute than multilingual coverage (NEEDS SOURCE for a multilingual-specific figure).",
+            eq: "Philippine-language speech is misclassified more often when training data are English-dominant (Sap et al., 2019; Davidson et al., 2017; Founta et al., 2018; Haugen, 2021; Popli, 2021).",
+            env: "Modeling assumption: single-language classifiers require less model capacity and inference compute than broader multilingual coverage.",
             saf: "Hate speech written in Tagalog, Taglish, or Cebuano is missed more often (Cabasag et al., 2019; Cruz & Cheng, 2020).",
             priv: "Wrongful removals of Taglish and regional speech chill legitimate expression (speech side of I6)."
           },
-          evidence: "Sap et al. (2019) up to 2x offensive/abusive labeling on US AAE; 2020–2021 disclosures of 87% Facebook misinformation classification spending on US (Popli, 2021) or English vs. ~9% English users (Haugen, 2021); Cabasag et al. (2019) & Cruz & Cheng (2020) local dataset gaps.",
+          evidence: "Sap et al. (2019) up to 2x offensive/abusive labeling on US AAE across crowdsourced datasets (Davidson et al., 2017; Founta et al., 2018); 2020–2021 disclosures of 87% Facebook misinformation classification spending on US (Popli, 2021) or English vs. ~9% English users (Haugen, 2021); Cabasag et al. (2019) & Cruz & Cheng (2020) local dataset gaps.",
           concepts: "Topic 2 (Justice & Fairness; ACM 1.4), Topic 5 (UNESCO Fairness)",
           assumption: "Models Philippine underperformance as a high-priority local fairness risk given dataset scarcity and historical global underinvestment, while noting public commercial platform audits are scarce."
         },
@@ -165,11 +160,10 @@
           id: "multilingual",
           label: "Multilingual + Local Dialects",
           shortLabel: "Multilingual",
-          // CHANGE C5: gov was +5. C6: mod was +5. C13: saf was +10.
           effects: { eq: 15, gov: 0, env: -5, mod: 0, saf: 5, priv: 5 },
           effectNotes: {
             eq: "Local Tagalog/Cebuano/English benchmarks show dialect-aware training narrows the accuracy gap (Cabasag et al., 2019; Cruz & Cheng, 2020; Pacaldo & Matias, 2025).",
-            env: "Hypothesis: broader language coverage adds model capacity and inference compute (NEEDS SOURCE for a multilingual-specific figure).",
+            env: "Modeling assumption: broader multilingual coverage adds model capacity and inference compute relative to English-only models.",
             saf: "Hate speech in Philippine languages is caught more often; kept at Tier 1 because the same accuracy gain is already counted on Equity.",
             priv: "Fewer wrongful removals of Taglish and regional speech (speech side of I6)."
           },
@@ -205,7 +199,6 @@
           id: "appeals",
           label: "Appeals-Only Review",
           shortLabel: "Appeals-Only",
-          // CHANGE C2: mod was 0 (appeal review queue cost). C7: saf was +5.
           effects: { eq: 5, gov: 5, env: 0, mod: -5, saf: 0, priv: 5 },
           effectNotes: {
             eq: "Dialect speakers can contest wrongful removals through a human appeal.",
@@ -215,23 +208,23 @@
           },
           evidence: "Santa Clara Principles 2.0 (2021) voluntary Appeal standard; EU DSA Art. 20 internal complaint-handling with qualified staff (EU benchmark); Roberts (2019) & Steiger et al. (2021) review-queue exposure.",
           concepts: "Topic 5 (Responsibility & Accountability), Topic 5 (Sustainability: Labor Exposure)",
-          assumption: "Assumes user appeal volume is substantially lower than total flagged volume, so moderator exposure is real but smaller than under proactive review."
+          assumption: "Assumes user appeal volume is much lower than total flagged volume, so moderator exposure is real but smaller than under proactive review."
         },
         {
           id: "proactive",
           label: "Proactive Borderline Review",
           shortLabel: "Proactive",
-          // CHANGE C2b: env was -5. C14: saf was +10.
-          effects: { eq: 10, gov: 10, env: 0, mod: -10, saf: 0, priv: 5 },
+          effects: { eq: 10, gov: 10, env: 0, mod: -10, saf: 5, priv: 5 },
           effectNotes: {
             eq: "Human reviewers apply local cultural context to borderline Taglish and regional posts before removal.",
-            gov: "Borderline decisions get human review before enforcement, not only after an appeal.",
+            gov: "Borderline decisions get human review before enforcement rather than waiting for an appeal.",
             mod: "Large proactive queues raise secondary trauma, anxiety, and PTSD symptom risk (Roberts, 2019, Ch. 5; Steiger et al., 2021).",
+            saf: "Pre-enforcement human review catches context-dependent harm such as coded harassment and sarcasm before posts spread (Roberts, 2019).",
             priv: "Fewer wrongful removals of legitimate borderline speech."
           },
           evidence: "Roberts (2019, Ch. 5) Manila outsourced moderation ethnography; Steiger et al. (2021, CHI review) secondary trauma, anxiety, and PTSD symptom risks (PTSD prevalence unquantified).",
           concepts: "Topic 5 (Sustainability: Labor Exposure), Topic 2 (ACM Well-Being)",
-          assumption: "Assumes commercial BPO queues involve significant distressing exposure; workplace mitigations (blurring, counseling, shift caps) are outside the model. Net safety effect set to 0: borderline review both restores wrongly removed posts and catches missed harm."
+          assumption: "Assumes commercial BPO queues involve significant distressing exposure; workplace mitigations (blurring, counseling, shift caps) are outside the model. Safety gain is kept at Tier 1 (+5) because borderline review both removes missed harm and spares wrongly flagged benign speech."
         }
       ]
     },
@@ -245,22 +238,20 @@
           id: "opaque",
           label: "Opaque Notice",
           shortLabel: "Opaque",
-          // CHANGE C3: saf was 0 (evasion-resistance hypothesis, NEEDS SOURCE). C8: eq was -5.
           effects: { eq: 0, gov: -15, env: 0, mod: 0, saf: 5, priv: -10 },
           effectNotes: {
             gov: "Users cannot see which rule was applied, so they cannot meaningfully contest it (Santa Clara Principles 2.0, 2021: Notice).",
-            saf: "Hypothesis: withholding specific grounds makes it harder for coordinated networks to probe and evade detection rules (NEEDS SOURCE).",
+            saf: "Withholding detection methods and specific grounds makes it harder for coordinated networks to probe and game moderation filters (Burrell, 2016).",
             priv: "Users cannot contest wrongful removals or learn what data drove them (Topic 6: Dark Patterns, Obstruction)."
           },
-          evidence: "UNESCO (2021) Transparency & Explainability; Santa Clara Principles 2.0 (2021) Notice & Numbers; EU DSA Art. 17 (benchmark); Topic 6 Dark Patterns.",
-          concepts: "Topic 5 (Transparency), Topic 6 (Dark Patterns: Obstruction)",
-          assumption: "Assumes users cannot meaningfully contest errors or document disparate impact when notices omit specific policy grounds. The +5 Safety effect is an unverified evasion-resistance hypothesis awaiting group approval."
+          evidence: "Burrell (2016) intentional algorithmic opacity as an anti-gaming defense; UNESCO (2021) Transparency & Explainability; Santa Clara Principles 2.0 (2021) Notice & Numbers; EU DSA Art. 17 (benchmark); Topic 6 Dark Patterns.",
+          concepts: "Topic 5 (Transparency vs. Adversarial Gaming), Topic 6 (Dark Patterns: Obstruction)",
+          assumption: "Assumes users cannot meaningfully contest errors or document disparate impact when notices omit specific grounds, while withholding automated-vs.-human signals and rule specifics gives platforms a modest anti-gaming buffer against adversarial probing (Burrell, 2016)."
         },
         {
           id: "disclosure",
           label: "AI Disclosure Only",
           shortLabel: "AI Disclosure",
-          // CHANGE C4: now the reference option (all zeros). Was gov +5.
           effects: { eq: 0, gov: 0, env: 0, mod: 0, saf: 0, priv: 0 },
           effectNotes: {},
           evidence: "UNESCO (2021) distinguishes informing users of AI involvement (transparency) from explaining why an action occurred (explainability).",
@@ -271,7 +262,6 @@
           id: "sor",
           label: "Statement of Reasons + Audit",
           shortLabel: "Statement + Audit",
-          // CHANGE C8: eq was +5. C9: saf was +5.
           effects: { eq: 0, gov: 15, env: -5, mod: 0, saf: 0, priv: 10 },
           effectNotes: {
             gov: "Factor-level Statements of Reasons and public transparency reporting (EU DSA Art. 15, 17, 24(5) benchmark; Santa Clara Principles 2.0, 2021).",
@@ -294,7 +284,6 @@
           id: "content",
           label: "Content-Only Analysis",
           shortLabel: "Content-Only",
-          // CHANGE C12: gov was +5, env was +5.
           effects: { eq: 0, gov: 0, env: 0, mod: 0, saf: -10, priv: 15 },
           effectNotes: {
             saf: "Coordinated networks craft posts that look benign one at a time, so text-only checks miss them (Ong & Cabañes, 2018; Meta CIB reports).",
@@ -308,7 +297,6 @@
           id: "profiling",
           label: "Network & Behavioral (CIB)",
           shortLabel: "Behavioral Profiling",
-          // CHANGE C12: env was -5.
           effects: { eq: -5, gov: -5, env: 0, mod: 0, saf: 15, priv: -15 },
           effectNotes: {
             eq: "Shared-IP and shared-device signals can misattribute ordinary users (e.g. shared households, internet cafés) to networks.",
@@ -316,7 +304,7 @@
             saf: "Cross-account signals expose coordinated inauthentic behavior (Ong & Cabañes, 2018; Meta CIB reports 2019, 2020, 2022).",
             priv: "Continuous cross-account tracking raises RA 10173 Sec. 11 & 12 proportionality and lawful-basis risks."
           },
-          evidence: "Ong & Cabañes (2018) Philippine networked disinformation; Meta CIB reports (2019, 2020, 2022; company enforcement actions, not judicial rulings); RA 10173 Sec. 11, 12, 16; RA 10175 Sec. 4(c)(4) narrow statutory scope.",
+          evidence: "Ong & Cabañes (2018) Philippine networked disinformation; Meta CIB reports (2019, 2020, 2022; company enforcement actions, not judicial rulings); RA 10173 Sec. 11, 12, 16; RA 10175 Sec. 4(c)(4) narrow statutory scope (Disini v. Secretary of Justice, 2014).",
           concepts: "Topic 3 (Profiling & RA 10173), Topic 4 (Proportionality & CIA Integrity)",
           assumption: "Assumes continuous cross-account metadata logging and behavioral inference retention create surveillance, shared-IP misattribution, and secondary-use risks."
         }
@@ -332,11 +320,10 @@
           id: "light",
           label: "Lightweight Classifier",
           shortLabel: "Lightweight",
-          // CHANGE C15: eq was -5, gov was +5.
           effects: { eq: 0, gov: 0, env: 20, mod: 0, saf: -10, priv: 0 },
           effectNotes: {
             env: "Task-specific classification used ~0.002 kWh per 1,000 inferences vs. ~0.047 kWh for text generation (Luccioni et al., 2024, Table 2).",
-            saf: "Assumption: small classifiers struggle with sarcasm and multimodal memes (detection-accuracy gap NEEDS SOURCE)."
+            saf: "Modeling assumption: small text classifiers miss sarcasm, coded speech, and multimodal memes."
           },
           evidence: "Luccioni, Jernite, & Strubell (2024, FAccT Table 2): task-specific text classification averaged 0.002 (±0.001) kWh per 1,000 inferences vs. 0.047 (±0.03) kWh for text generation (23.5x ratio of means).",
           concepts: "Topic 5 (Sustainability: Ecological)",
@@ -346,11 +333,10 @@
           id: "hybrid",
           label: "Hybrid Triage (Classifier → LLM)",
           shortLabel: "Hybrid Triage",
-          // CHANGE C15: eq was +5. C16: mod was +5. C17: env was 0 (escalation compute). C13: saf was +10.
           effects: { eq: 0, gov: 0, env: -5, mod: 0, saf: 5, priv: 0 },
           effectNotes: {
             env: "The escalated share runs on a generative model costing ~23.5x a classifier per inference (Luccioni et al., 2024), on top of classifying every post.",
-            saf: "Uncertain posts get a second, context-aware pass (assumption; accuracy gain NEEDS SOURCE)."
+            saf: "Modeling assumption: uncertain posts receive a second context-aware LLM pass to catch missed multimodal harm."
           },
           evidence: "Luccioni et al. (2024) task-proportionate model selection and generation vs. classification energy ratio; UNESCO (2021) Sustainability.",
           concepts: "Topic 5 (5IR Sustainability & Safety)",
@@ -360,12 +346,11 @@
           id: "llm",
           label: "Always-On Multimodal LLM",
           shortLabel: "Multimodal LLM",
-          // CHANGE C15: eq was +5. C16: mod was +5. C13: saf was +15.
           effects: { eq: 0, gov: -5, env: -20, mod: 0, saf: 10, priv: -5 },
           effectNotes: {
             gov: "Generative outputs can hallucinate rationales that are hard to audit or explain to users (Topic 5: Hallucination).",
             env: "~0.047 kWh per 1,000 generation inferences (Luccioni et al., 2024) plus ~500 mL freshwater per 10–50 responses (Li et al., 2025).",
-            saf: "Assumption: multimodal models read memes, images, and sarcasm in context (accuracy gain NEEDS SOURCE).",
+            saf: "Modeling assumption: multimodal models interpret images, memes, and sarcasm in context better than lightweight text classifiers.",
             priv: "Every post, image, and video is processed by a large general-purpose model (Topic 5: Data Privacy)."
           },
           evidence: "Luccioni et al. (2024): 0.047 (±0.03) kWh per 1,000 text-generation inferences (23.5x text classifiers; multimodal adds further unbenchmarked load); Li et al. (2025, CACM): ~500 mL freshwater consumed per 10–50 medium-length GPT-3 responses.",
@@ -433,7 +418,6 @@
       pairLabel: "V5 (Profiling) × V4 (Transparency)",
       conditionText: "Network & Behavioral Profiling AND Opaque Notice",
       indicator: "priv",
-      // CHANGE C18: was -15 (Major). Profiling (-15) and Opaque (-10) already score each risk on its own.
       delta: -10,
       tier: "Moderate",
       test: function (st) { return st.v5 === "profiling" && st.v4 === "opaque"; },
@@ -463,22 +447,19 @@
   const PRESETS = [
     {
       id: "presetA",
-      // CHANGE C19: preset names made neutral. Was "Preset A: Cost-Cutting Automated".
-      name: "Preset A: Automation-First",
+      name: "Scenario A: Full Automation",
       summary: "Aggressive + English-Dominant + Automated + Opaque + Content-Only + Lightweight",
       state: { v1: "aggressive", v2: "english", v3: "auto", v4: "opaque", v5: "content", v6: "light" }
     },
     {
       id: "presetB",
-      // Was "Preset B: Max Surveillance & Safety".
-      name: "Preset B: Safety-Maximizing",
+      name: "Scenario B: Maximum Safety",
       summary: "Aggressive + Multilingual + Proactive + Opaque + Behavioral Profiling + Multimodal LLM",
       state: { v1: "aggressive", v2: "multilingual", v3: "proactive", v4: "opaque", v5: "profiling", v6: "llm" }
     },
     {
       id: "presetC",
-      // Was "Preset C: Human-Centered 5IR / DSA".
-      name: "Preset C: Rights-Forward",
+      name: "Scenario C: Privacy & Due Process",
       summary: "Balanced + Multilingual + Appeals-Only + Statement of Reasons + Content-Only + Hybrid",
       state: { v1: "balanced", v2: "multilingual", v3: "appeals", v4: "sor", v5: "content", v6: "hybrid" }
     }

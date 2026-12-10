@@ -60,7 +60,7 @@ Final Score_i = clamp(50 + sum(active main effects for i) + sum(active interacti
 | **Tier 3: Major** | `±15` | Primary structural risk or protection central to the scenario. | Network and behavioral profiling raising RA 10173 privacy risks (`−15` Privacy & Free Expression). |
 | **Tier 4: Dominant** | `±20` | Single most decisive architectural driver modeled on an indicator. | Always-On Multimodal LLM vs. Lightweight Classifier (`−20` vs. `+20` Environmental Sustainability), reflecting Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio. |
 
-In addition to main effects, **five variable interactions** apply an extra Tier 2 (`±10`) or Tier 3 (`−15`) shift at most once when two specific choices occur together (such as `Aggressive Auto-Removal` paired with `English-Dominant` data triggering `Int 1: −15` Equity). Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible minimum score across all six indicators is `50` (was `60` before the proposed changes in [PROPOSED_MODEL_CHANGES.md](./PROPOSED_MODEL_CHANGES.md)), confirming that every configuration involves genuine trade-offs. See [documents/model-rules-and-evidence.md](./documents/model-rules-and-evidence.md) for the full rule-by-rule rationale.
+In addition to main effects, **five variable interactions** apply an extra Tier 2 (`±10`) or Tier 3 (`−15`) shift at most once when two specific choices occur together (such as `Aggressive Auto-Removal` paired with `English-Dominant` data triggering `Int 1: −15` Equity). Across all `3 × 2 × 3 × 3 × 2 × 3 = 324` combinations, the highest possible minimum score across all six indicators is `50`, confirming that every configuration involves genuine trade-offs. See [documents/model-rules-and-evidence.md](./documents/model-rules-and-evidence.md) for the full rule-by-rule rationale and [CHANGELOG.md](./CHANGELOG.md) for model revision history.
 
 ## Repository Structure
 
@@ -71,6 +71,7 @@ In addition to main effects, **five variable interactions** apply an extra Tier 
 ├── model.html                           # Page 3: Rules, interactions & worked examples
 ├── references.html                      # Page 4: APA 7 references, AI use & contributions
 ├── favicon.svg                          # Sharp 0px UP Maroon "IS 201" browser tab icon
+├── CHANGELOG.md                         # Release history and review decision matrix
 ├── css/
 │   └── styles.css                       # Shared vanilla CSS design system (0px geometry, responsive layout, Light & VS Code Dark+)
 ├── js/
@@ -79,10 +80,14 @@ In addition to main effects, **five variable interactions** apply an extra Tier 
 │   ├── model-data.js                    # Canonical variables, indicators, rules, interactions & presets
 │   ├── engine.js                        # Rule-based scoring engine & explanation generator
 │   ├── simulator-ui.js                  # Interactive dashboard, mobile score dock, radar SVG & rule traces
-│   └── model-page.js                    # Dynamic renderer for model.html tables & worked scenarios
+│   └── model-page.js                    # Dynamic renderer for model.html tables, stats & worked scenarios
+├── scripts/
+│   ├── audit-model.mjs                  # Exhaustive 324-combination model audit script
+│   └── check-refs.mjs                   # Reference coverage and citation verification script
 └── documents/
     ├── research-brief.md                # Verified evidence base, architecture summary & APA 7 references
-    └── model-rules-and-evidence.md      # Full rule-by-rule rationale, interactions & worked arithmetic
+    ├── model-rules-and-evidence.md      # Full rule-by-rule rationale, interactions & worked arithmetic
+    └── qa-checklist.md                  # Pre-release QA checklist and remaining placeholder tracker
 ```
 
 ## Running Locally
@@ -101,17 +106,11 @@ Then visit `http://localhost:8000/`. These commands are only for local previewin
 
 ## Verifying Model Logic
 
-To confirm preset parity and run an exhaustive check across all `324` configurations using Node.js:
+Run both Node.js verification scripts from the repository root to audit all `324` combinations, confirm preset scores, and check citation coverage across all pages:
 
 ```bash
-node -e '
-const Data = require("./js/model-data.js");
-const Engine = require("./js/engine.js")(Data);
-Data.PRESETS.forEach(p => {
-  const res = Engine.evaluate(p.state);
-  console.log(p.name, res.scores, res.triggeredInteractions.map(x => x.code));
-});
-'
+node scripts/audit-model.mjs
+node scripts/check-refs.mjs
 ```
 
 ## GitHub Pages Deployment

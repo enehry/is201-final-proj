@@ -38,7 +38,7 @@ const refs = [];
 for (const ul of refsHtml.match(/<ul class="ref-list">[\s\S]*?<\/ul>/g) || []) {
   for (const li of ul.match(/<li>[\s\S]*?<\/li>/g) || []) {
     const text = htmlToText(li).trim();
-    const year = (text.match(/\((\d{4})[a-z]?[,)]/) || [])[1] || "?";
+    const year = (text.match(/\((\d{4})[a-z]?[,)]/) || text.match(/\([^)]*\b((?:19|20)\d{2})\b[^)]*\)/) || [])[1] || "?";
     const surname = text.split(/[,(]/)[0].trim();
     refs.push({ text, year, surname, short: text.slice(0, 90) });
   }

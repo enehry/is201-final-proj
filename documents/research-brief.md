@@ -56,6 +56,7 @@ _Course Alignment: Topic 2 (Deontology; ACM/IEEE-CS Public Interest), Topic 5 (U
   - **Article 24 and Article 24(5):** Establishes additional online-platform reporting duties and requires platforms under **Article 24(5)** to submit anonymized Statements of Reasons without undue delay to the European Commission's publicly accessible, machine-readable **DSA Transparency Database**. (These provisions do not mandate public auditing of every internal model error rate across all service tiers, nor do they legally bind platforms outside EU territorial jurisdiction.)
 - **EU Artificial Intelligence Act (Regulation (EU) 2024/1689, Article 14):** Article 14 requires **high-risk AI systems** under the AI Act to be designed for effective human oversight, enabling human overseers to interpret outputs, remain aware of automation bias, override or reverse decisions, and intervene or stop operation (European Union, 2024). It is _not_ a universal mandate for all social media content moderation models, and it is a legal framework rather than empirical evidence of reviewer behavior. Following amendments introduced by the Digital Omnibus on AI (Regulation (EU) 2026/1744, entered into force July 27, 2026), applicability dates under Article 113 were updated to **December 2, 2027** for Annex III high-risk AI systems and **August 2, 2028** for Annex I embedded high-risk systems.
 - **Automation Bias and Oversight Failure (Parasuraman & Manzey, 2010; Goddard et al., 2012; Green, 2022):** Human-factors and algorithmic-governance research shows that placing a human reviewer inside an automated workflow does not guarantee independent oversight. Parasuraman and Manzey (2010) synthesized empirical evidence on **automation bias** (errors of omission when alerts are absent and errors of commission when operators accept incorrect automated outputs) and **automation complacency** under high workload and reliable automation. Goddard et al. (2012) systematically reviewed clinical decision-support studies showing that high workload and perceived tool reliability increase uncritical reliance on erroneous suggestions. Extending these insights to public algorithmic governance, Green (2022) argued that policies mandating human oversight routinely fail when reviewers lack explainable context, time, or institutional authority to disagree, turning review into passive "rubber-stamping." **Scope limit:** Much of the experimental automation-bias literature originates in aviation and clinical decision support rather than commercial content moderation; the simulator applies these findings as a documented cognitive risk factor rather than a quantified content-moderation error percentage.
+- **Algorithmic Opacity and Anti-Gaming Defenses (Burrell, 2016):** In _How the Machine 'Thinks': Understanding Opacity in Machine Learning Algorithms_ (_Big Data & Society_, 3(1), 1–12), Burrell distinguishes three sources of algorithmic opacity: intentional corporate or institutional secrecy, technical illiteracy, and the scale/complexity of machine learning models. Under intentional secrecy, platforms routinely withhold classifier signals and specific enforcement grounds to stop spammers and coordinated networks from probing and "gaming the system" to evade detection. **Scope limit:** Burrell frames anti-gaming as a real operational reason platforms defend opacity rather than proof that opaque user notices stop all evasion; the simulator models this as a modest `+5` Information Safety trade-off against major Governance (`−15`) and Privacy/Speech (`−10`) losses.
 - **Voluntary Risk and Professional Standards:** The **NIST AI Risk Management Framework 1.0** (NIST, 2023) offers a voluntary structure organized around four functions: **GOVERN** (organizational policies and accountability), **MAP** (context and risk identification), **MEASURE** (quantitative and qualitative risk evaluation), and **MANAGE** (prioritized risk mitigation and monitoring). The **ACM/IEEE-CS Software Engineering Code of Ethics and Professional Practice** (Version 5.2; ACM & IEEE-CS, 1999) establishes eight principles placing the **public interest** first across engineering judgment, product quality, and management.
 
 ### 3.3 Computing and Sustainability (Ecological and Social/Labor)
@@ -70,7 +71,7 @@ _Course Alignment: Topic 5 (4IR to 5IR shift; UNESCO Sustainability covering env
 - **Ecological Footprint: Freshwater Consumption (Li, Yang, Islam, & Ren, 2025):** In _Making AI Less "Thirsty": Uncovering and Addressing the Secret Water Footprint of AI Models_ (_Communications of the ACM_, 68(7), 54–61), Li et al. modeled both on-site and off-site water footprints of AI inference. The authors estimated that generating roughly **10 to 50 medium-length GPT-3 responses** consumes approximately **500 mL** of freshwater, depending on data-center location and time of operation. Specifically, the study distinguishes:
   - **Water consumption** (water permanently evaporated or lost during cooling and power generation) vs. **water withdrawal** (total water drawn from a source, much of which may return).
   - **Direct water** (on-site evaporative cooling towers in data centers) vs. **indirect water** (off-site thermoelectric electricity generation powering the data center).
-  - **Scope limit:** Per-query water use varies substantially by model size, cooling architecture, local climate, and regional electricity mix; this estimate does not represent a fixed per-prompt constant across all models or providers.
+  - **Scope limit:** Per-query water use varies widely by model size, cooling architecture, local climate, and regional electricity mix; this estimate does not represent a fixed per-prompt constant across all models or providers.
 - **Social/Labor Sustainability: Outsourced Content Moderation (Roberts, 2019; Steiger et al., 2021):**
   - Sarah T. Roberts' _Behind the Screen_ (2019, Yale University Press, Chapter 5) provides an ethnographic account of outsourced commercial content moderation in Manila, showing how global platforms rely on Filipino BPO infrastructure, non-disclosure agreements, and low relative wages to screen graphic violence, child sexual abuse material, self-harm, and hate speech. Working conditions vary across vendors and queues, so no single account describes every Filipino BPO worker.
   - Steiger et al. (2021, ACM CHI '21, Article 341, pp. 1–14) conducted a **literature review and synthesis** of research, legal complaints, and reporting on commercial content moderators' psychological well-being. They framed moderation as emotionally taxing labor linked to secondary trauma, anxiety, depression, emotional numbing, and PTSD symptoms, while evaluating programmatic supports (counseling, peer support) and technological safeguards (image blurring, greyscale viewing, audio muting). Notably, Steiger et al. explicitly noted that **"no scientific studies have been conducted quantifying the prevalence of PTSD among moderators"** at the time of publication. Accordingly, this simulator treats moderator psychological harm as a well-documented occupational risk rather than a clinically quantified national prevalence rate.
@@ -162,22 +163,22 @@ $$\text{Final Score}_i = \text{clamp}\!\left(50 + \sum_{v=1}^{6} \text{MainEffec
 
 | Decision Variable & Option                                 |        I1: Equity |    I2: Governance |    I3: Env. Sust. | I4: Mod. Wellbeing | I5: Info Safety | I6: Privacy & Speech |
 | :--------------------------------------------------------- | ----------------: | ----------------: | ----------------: | -----------------: | --------------: | -------------------: |
-| **V1 · Threshold:** Lenient                                |                +5 |                 0 |                +5 |                 +5 |             −15 |                  +15 |
-| **V1 · Threshold:** Balanced                               |                 0 |                +5 |                 0 |                  0 |              +5 |                    0 |
-| **V1 · Threshold:** Aggressive Auto-Removal                | −10 _[see Int 1]_ |                −5 |  −5 _[see Int 5]_ |   −5 _[see Int 3]_ |             +15 |                  −15 |
-| **V2 · Language Data:** English-Dominant                   | −15 _[see Int 1]_ |                −5 |                +5 |                  0 |             −10 |                   −5 |
-| **V2 · Language Data:** Multilingual + Local Dialects      |               +15 |                +5 |                −5 |                 +5 |             +10 |                   +5 |
+| **V1 · Threshold:** Lenient                                |                +5 |                 0 |                 0 |                 +5 |             −10 |                  +15 |
+| **V1 · Threshold:** Balanced _(Reference)_                 |                 0 |                 0 |                 0 |                  0 |               0 |                    0 |
+| **V1 · Threshold:** Aggressive Auto-Removal                |  −5 _[see Int 1]_ |                −5 |   0 _[see Int 5]_ |   −5 _[see Int 3]_ |             +10 |                  −15 |
+| **V2 · Language Data:** English-Dominant                   | −15 _[see Int 1]_ |                 0 |                +5 |                  0 |              −5 |                   −5 |
+| **V2 · Language Data:** Multilingual + Local Dialects      |               +15 |                 0 |                −5 |                  0 |              +5 |                   +5 |
 | **V3 · Human Oversight:** Fully Automated                  |               −10 |               −15 |                 0 |                +15 |              −5 |                   −5 |
-| **V3 · Human Oversight:** Appeals-Only Review              |                +5 |  +5 _[see Int 2]_ |                 0 |                  0 |              +5 |                   +5 |
-| **V3 · Human Oversight:** Proactive Borderline Review      |               +10 | +10 _[see Int 2]_ |                −5 |  −10 _[see Int 3]_ |             +10 |                   +5 |
-| **V4 · Transparency:** Opaque Notice                       |                −5 |               −15 |                 0 |                  0 |               0 |    −10 _[see Int 4]_ |
-| **V4 · Transparency:** AI Disclosure Only                  |                 0 |                +5 |                 0 |                  0 |               0 |                    0 |
-| **V4 · Transparency:** Statement of Reasons + Public Audit |                +5 | +15 _[see Int 2]_ |                −5 |                  0 |              +5 |                  +10 |
-| **V5 · Profiling:** Content-Only Analysis                  |                 0 |                +5 |                +5 |                  0 |             −10 |                  +15 |
-| **V5 · Profiling:** Network & Behavioral Profiling (CIB)   |                −5 |                −5 |                −5 |                  0 |             +15 |    −15 _[see Int 4]_ |
-| **V6 · Architecture:** Lightweight Classifier              |                −5 |                +5 |               +20 |                  0 |             −10 |                    0 |
-| **V6 · Architecture:** Hybrid Triage (Classifier → LLM)    |                +5 |                 0 |                 0 |                 +5 |             +10 |                    0 |
-| **V6 · Architecture:** Always-On Multimodal LLM            |                +5 |                −5 | −20 _[see Int 5]_ |                 +5 |             +15 |                   −5 |
+| **V3 · Human Oversight:** Appeals-Only Review              |                +5 |  +5 _[see Int 2]_ |                 0 |                 −5 |               0 |                   +5 |
+| **V3 · Human Oversight:** Proactive Borderline Review      |               +10 | +10 _[see Int 2]_ |                 0 |  −10 _[see Int 3]_ |              +5 |                   +5 |
+| **V4 · Transparency:** Opaque Notice                       |                 0 |               −15 |                 0 |                  0 |              +5 |    −10 _[see Int 4]_ |
+| **V4 · Transparency:** AI Disclosure Only _(Reference)_    |                 0 |                 0 |                 0 |                  0 |               0 |                    0 |
+| **V4 · Transparency:** Statement of Reasons + Public Audit |                 0 | +15 _[see Int 2]_ |                −5 |                  0 |               0 |                  +10 |
+| **V5 · Profiling:** Content-Only Analysis                  |                 0 |                 0 |                 0 |                  0 |             −10 |                  +15 |
+| **V5 · Profiling:** Network & Behavioral Profiling (CIB)   |                −5 |                −5 |                 0 |                  0 |             +15 |    −15 _[see Int 4]_ |
+| **V6 · Architecture:** Lightweight Classifier              |                 0 |                 0 |               +20 |                  0 |             −10 |                    0 |
+| **V6 · Architecture:** Hybrid Triage (Classifier → LLM)    |                 0 |                 0 |                −5 |                  0 |              +5 |                    0 |
+| **V6 · Architecture:** Always-On Multimodal LLM            |                 0 |                −5 | −20 _[see Int 5]_ |                  0 |             +10 |                   −5 |
 
 ### 5.4 Interaction Rules (5 Distinct Variable Pairs)
 
@@ -188,47 +189,47 @@ Each interaction fires **at most once** when its complete boolean condition is t
 | **Int 1 · Compounded Dialect Censorship**       | `V1` × `V2`   | `V1 == Aggressive` **AND** `V2 == English-Dominant`                                                 | **I1 Equity: −15** _(Major)_                 | **Philippine Application Hypothesis:** Motivated by US AAE offensive-label disparity (Sap et al., 2019), historical non-English resource disparities (Haugen, 2021; Popli, 2021), and local dataset scarcity (Cabasag et al., 2019). Models the plausible equity risk that aggressive auto-removal compounds misclassification when Philippine languages lack adequate training data; not a measured Philippine platform rate.                                                                   |
 | **Int 2 · Meaningful Human Oversight**          | `V3` × `V4`   | (`V3 == Appeals-Only` **OR** `V3 == Proactive`) **AND** `V4 == Statement of Reasons + Public Audit` | **I2 Governance: +10** _(Moderate)_          | **Operational Definition:** Defines "meaningful human review" as review backed by factor-level explanations, bounded queues, and override authority, mitigating automation bias and rubber-stamping (Parasuraman & Manzey, 2010; Goddard et al., 2012; Green, 2022) and aligning with EU DSA Art. 17/20 and Santa Clara Principles 2.0. The `+10` bonus is a hypothetical modeling adjustment, not a legally or empirically measured effect; because `V3` takes one value, it never fires twice. |
 | **Int 3 · Proactive Queue Surge**               | `V1` × `V3`   | `V1 == Aggressive` **AND** `V3 == Proactive Borderline`                                             | **I4 Mod. Wellbeing: −15** _(Major)_         | **Explicit Workflow Mechanism:** In this modeled workflow, `Aggressive` lowers both the auto-removal cutoff _and_ the borderline escalation cutoff, widening the stream of graphic/toxic borderline items routed to proactive human reviewers under fixed BPO staffing. Grounded directionally in occupational exposure risks (Roberts, 2019; Steiger et al., 2021). Separate workplace mitigations (blurring, breaks, counseling) are unmodeled; `−15` is a hypothetical design assumption.     |
-| **Int 4 · Opaque Behavioral Profiling Risk**    | `V5` × `V4`   | `V5 == Network & Behavioral (CIB)` **AND** `V4 == Opaque Notice`                                    | **I6 Privacy & Speech: −15** _(Major)_       | **Privacy & Expression Mechanism:** Combines continuous cross-account behavioral inference, metadata retention, and linkage with zero user notice or appeal visibility. Creates acute **compliance risks** under RA 10173 Sections 11, 12, and 16 (transparency, proportionality, lawful basis, right to be informed/object) and chills legitimate speech because users cannot know or contest hidden risk scores.                                                                               |
+| **Int 4 · Opaque Behavioral Profiling Risk**    | `V5` × `V4`   | `V5 == Network & Behavioral (CIB)` **AND** `V4 == Opaque Notice`                                    | **I6 Privacy & Speech: −10** _(Moderate)_    | **Privacy & Expression Mechanism:** Combines continuous cross-account behavioral inference, metadata retention, and linkage with zero user notice or appeal visibility. Creates acute **compliance risks** under RA 10173 Sections 11, 12, and 16 (transparency, proportionality, lawful basis, right to be informed/object) and chills legitimate speech because users cannot know or contest hidden risk scores. Kept at Moderate because each component is already penalized separately. |
 | **Int 5 · Multi-Pass Multimodal Compute Surge** | `V6` × `V1`   | `V6 == Always-On Multimodal LLM` **AND** `V1 == Aggressive`                                         | **I3 Env. Sustainability: −10** _(Moderate)_ | **Explicit Routing Mechanism:** Changing a cutoff alone does not change inference count in a single-pass classifier. Here, pairing `Always-On Multimodal LLM` with an `Aggressive` detection posture triggers multi-pass verification, expanded thread/reply context windows, and denser media-frame extraction across a widened band of borderline posts, compounding electricity and freshwater cooling demands (directionally informed by Luccioni et al., 2024; Li et al., 2025).            |
 
 ### 5.5 Worked Examples (Reproducible Manual Calculations)
 
-All 324 combinations were verified computationally. Across all 324 setups, the highest possible minimum score across all six indicators is **60** (no configuration scores high on every dimension simultaneously).
+All 324 combinations were verified computationally. Across all 324 setups, the highest possible minimum score across all six indicators is **50** (no configuration scores above baseline on every dimension simultaneously), and none of the three worked presets clamp at 0 or 100.
 
-#### Worked Example A: "Cost-Cutting Automated Platform"
+#### Worked Example A: "Full Automation"
 
 _Choices:_ `V1 = Aggressive`, `V2 = English-Dominant`, `V3 = Fully Automated`, `V4 = Opaque`, `V5 = Content-Only`, `V6 = Lightweight Classifier`  
 _Triggered Interaction:_ **Int 1** (`I1: −15`)
 
-- **I1 Equity:** `50 − 10 − 15 − 10 − 5 + 0 − 5 − 15 (Int 1) = −10` → clamped to **0**
-- **I2 Governance:** `50 − 5 − 5 − 15 − 15 + 5 + 5 = 20`
-- **I3 Env. Sustainability:** `50 − 5 + 5 + 0 + 0 + 5 + 20 = 75`
+- **I1 Equity:** `50 − 5 − 15 − 10 + 0 + 0 + 0 − 15 (Int 1) = 5`
+- **I2 Governance:** `50 − 5 + 0 − 15 − 15 + 0 + 0 = 15`
+- **I3 Env. Sustainability:** `50 + 0 + 5 + 0 + 0 + 0 + 20 = 75`
 - **I4 Mod. Wellbeing (Exposure-Related):** `50 − 5 + 0 + 15 + 0 + 0 + 0 = 60` _(note: reflects zero graphic-queue exposure, not job security)_
-- **I5 Info Safety:** `50 + 15 − 10 − 5 + 0 − 10 − 10 = 30`
+- **I5 Info Safety:** `50 + 10 − 5 − 5 + 5 − 10 − 10 = 35`
 - **I6 Privacy & Speech:** `50 − 15 − 5 − 5 − 10 + 15 + 0 = 30`
 
-#### Worked Example B: "Maximum Surveillance & Safety"
+#### Worked Example B: "Maximum Safety"
 
 _Choices:_ `V1 = Aggressive`, `V2 = Multilingual`, `V3 = Proactive Borderline`, `V4 = Opaque`, `V5 = Behavioral Profiling`, `V6 = Always-On Multimodal LLM`  
-_Triggered Interactions:_ **Int 3** (`I4: −15`), **Int 4** (`I6: −15`), **Int 5** (`I3: −10`)
+_Triggered Interactions:_ **Int 3** (`I4: −15`), **Int 4** (`I6: −10`), **Int 5** (`I3: −10`)
 
-- **I1 Equity:** `50 − 10 + 15 + 10 − 5 − 5 + 5 = 60`
-- **I2 Governance:** `50 − 5 + 5 + 10 − 15 − 5 − 5 = 35`
-- **I3 Env. Sustainability:** `50 − 5 − 5 − 5 + 0 − 5 − 20 − 10 (Int 5) = 0`
-- **I4 Mod. Wellbeing (Exposure-Related):** `50 − 5 + 5 − 10 + 0 + 0 + 5 − 15 (Int 3) = 30`
-- **I5 Info Safety:** `50 + 15 + 10 + 10 + 0 + 15 + 15 = 115` → clamped to **100**
-- **I6 Privacy & Speech:** `50 − 15 + 5 + 5 − 10 − 15 − 5 − 15 (Int 4) = 0`
+- **I1 Equity:** `50 − 5 + 15 + 10 + 0 − 5 + 0 = 65`
+- **I2 Governance:** `50 − 5 + 0 + 10 − 15 − 5 − 5 = 30`
+- **I3 Env. Sustainability:** `50 + 0 − 5 + 0 + 0 + 0 − 20 − 10 (Int 5) = 15`
+- **I4 Mod. Wellbeing (Exposure-Related):** `50 − 5 + 0 − 10 + 0 + 0 + 0 − 15 (Int 3) = 20`
+- **I5 Info Safety:** `50 + 10 + 5 + 5 + 5 + 15 + 10 = 100`
+- **I6 Privacy & Speech:** `50 − 15 + 5 + 5 − 10 − 15 − 5 − 10 (Int 4) = 5`
 
-#### Worked Example C: "Human-Centered 5IR / DSA-Aligned"
+#### Worked Example C: "Privacy & Due Process"
 
 _Choices:_ `V1 = Balanced`, `V2 = Multilingual`, `V3 = Appeals-Only`, `V4 = Statement of Reasons + Audit`, `V5 = Content-Only`, `V6 = Hybrid Triage`  
 _Triggered Interaction:_ **Int 2** (`I2: +10`)
 
-- **I1 Equity:** `50 + 0 + 15 + 5 + 5 + 0 + 5 = 80`
-- **I2 Governance:** `50 + 5 + 5 + 5 + 15 + 5 + 0 + 10 (Int 2) = 95`
-- **I3 Env. Sustainability:** `50 + 0 − 5 + 0 − 5 + 5 + 0 = 45`
-- **I4 Mod. Wellbeing (Exposure-Related):** `50 + 0 + 5 + 0 + 0 + 0 + 5 = 60`
-- **I5 Info Safety:** `50 + 5 + 10 + 5 + 5 − 10 + 10 = 75`
+- **I1 Equity:** `50 + 0 + 15 + 5 + 0 + 0 + 0 = 70`
+- **I2 Governance:** `50 + 0 + 0 + 5 + 15 + 0 + 0 + 10 (Int 2) = 80`
+- **I3 Env. Sustainability:** `50 + 0 − 5 + 0 − 5 + 0 − 5 = 35`
+- **I4 Mod. Wellbeing (Exposure-Related):** `50 + 0 + 0 − 5 + 0 + 0 + 0 = 45`
+- **I5 Info Safety:** `50 + 0 + 5 + 0 + 0 − 10 + 5 = 50`
 - **I6 Privacy & Speech:** `50 + 0 + 5 + 5 + 10 + 15 + 0 = 85`
 
 ---
@@ -248,6 +249,7 @@ _Triggered Interaction:_ **Int 2** (`I2: +10`)
 
 ### Academic and Empirical Literature
 
+- Burrell, J. (2016). How the machine 'thinks': Understanding opacity in machine learning algorithms. _Big Data & Society_, 3(1), 1–12. https://doi.org/10.1177/2053951715622512
 - Cabasag, N. V. P., Chan, V. R. C., Lim, S. C. Y., Gonzales, M. E. M., & Cheng, C. K. (2019). Hate speech in Philippine election-related tweets: Automatic detection and classification using natural language processing. _Philippine Computing Journal_, 14(1), 1–14. https://www.researchgate.net/publication/375911232_Hate_Speech_in_Philippine_Election-Related_Tweets_Automatic_Detection_and_Classification_Using_Natural_Language_Processing (Archived dataset: https://huggingface.co/datasets/SEACrowd/filipino_hatespeech_election)
 - Cruz, J. C. B., & Cheng, C. (2020). Establishing baselines for text classification in low-resource languages. _arXiv preprint arXiv:2005.02068_. https://arxiv.org/abs/2005.02068
 - Davidson, T., Warmsley, D., Macy, M., & Weber, I. (2017). Automated hate speech detection and the problem of offensive language. In _Proceedings of the International AAAI Conference on Web and Social Media (ICWSM 2017)_, 11(1), 512–515. https://doi.org/10.1609/icwsm.v11i1.14955
