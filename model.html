@@ -188,7 +188,7 @@
         <div class="section-header">
           <h2>Main-Effect Rule Matrix</h2>
           <p>
-            Filter by variable to inspect all 16 option rules, their supporting literature or legal code, the IS 201 course concepts applied, and each rule-specific assumption.
+            Filter by variable to inspect all 16 option rules, a one-line reason for each nonzero effect, their supporting literature or legal code, the IS 201 course concepts applied, and each rule-specific assumption. Options with all zeros are reference options: the other options of that variable are scored relative to them. Notes marked <em>NEEDS SOURCE</em> are hypotheses awaiting evidence.
           </p>
         </div>
 
@@ -205,6 +205,7 @@
                 <th class="num">I4 Mod</th>
                 <th class="num">I5 Saf</th>
                 <th class="num">I6 Priv</th>
+                <th>Why Each Effect</th>
                 <th>Supporting Evidence / Law</th>
                 <th>IS 201 Concepts</th>
                 <th>Rule-Specific Assumption</th>
@@ -249,7 +250,7 @@
         <div class="section-header">
           <h2>Worked Scenarios and Exhaustive Verification</h2>
           <p>
-            All <code>3 × 2 × 3 × 3 × 2 × 3 = 324</code> combinations were verified programmatically. Across every setup, the highest possible minimum score across all six indicators is <strong>60</strong>, confirming that no single configuration avoids trade-offs.
+            All <code>3 × 2 × 3 × 3 × 2 × 3 = 324</code> combinations are evaluated live in your browser by the same engine the simulator uses. Across every setup, the highest possible minimum score across all six indicators is <strong id="bestMinScore">—</strong>, confirming that no single configuration avoids trade-offs.
           </p>
         </div>
 
@@ -266,50 +267,7 @@
                 <th>Range Behavior</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td data-label="Indicator"><strong>I1: Linguistic &amp; Demographic Equity</strong></td>
-                <td data-label="Min" class="num">0</td>
-                <td data-label="Max" class="num">90</td>
-                <td data-label="Mean" class="num">46.8</td>
-                <td data-label="Range Behavior">Full range; responds strongly to language coverage and threshold interaction.</td>
-              </tr>
-              <tr>
-                <td data-label="Indicator"><strong>I2: Governance &amp; Due Process</strong></td>
-                <td data-label="Min" class="num">0</td>
-                <td data-label="Max" class="num">100</td>
-                <td data-label="Mean" class="num">53.9</td>
-                <td data-label="Range Behavior">Full range; rewards explainable human oversight and penalizes opaque automation.</td>
-              </tr>
-              <tr>
-                <td data-label="Indicator"><strong>I3: Environmental Sustainability</strong></td>
-                <td data-label="Min" class="num">0</td>
-                <td data-label="Max" class="num">85</td>
-                <td data-label="Mean" class="num">45.6</td>
-                <td data-label="Range Behavior">Reflects Luccioni et al.'s (2024) 23.5× text-generation vs. classification energy ratio and multi-pass routing.</td>
-              </tr>
-              <tr>
-                <td data-label="Indicator"><strong>I4: Moderator Wellbeing (Exposure)</strong></td>
-                <td data-label="Min" class="num">20</td>
-                <td data-label="Max" class="num">80</td>
-                <td data-label="Mean" class="num">55.8</td>
-                <td data-label="Range Behavior">Tracks BPO graphic-queue exposure and proactive queue surges (excludes automation job-displacement risk).</td>
-              </tr>
-              <tr>
-                <td data-label="Indicator"><strong>I5: Information Safety</strong></td>
-                <td data-label="Min" class="num">0</td>
-                <td data-label="Max" class="num">100</td>
-                <td data-label="Mean" class="num">63.6</td>
-                <td data-label="Range Behavior">Full range; trades off directly against privacy and linguistic equity.</td>
-              </tr>
-              <tr>
-                <td data-label="Indicator"><strong>I6: Privacy &amp; Free Expression</strong></td>
-                <td data-label="Min" class="num">0</td>
-                <td data-label="Max" class="num">100</td>
-                <td data-label="Mean" class="num">47.9</td>
-                <td data-label="Range Behavior">Full range; tracks profiling proportionality, RA 10173 compliance risks, and speech chilling.</td>
-              </tr>
-            </tbody>
+            <tbody id="statsTableBody"></tbody>
           </table>
         </div>
       </div>

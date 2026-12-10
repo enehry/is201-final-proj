@@ -72,6 +72,7 @@
       triggeredInteractions.forEach(function (ix) {
         whyList.push({
           isInteraction: true,
+          indicator: ix.indicator,
           code: ix.code,
           title: ix.name,
           text: ix.why,
@@ -79,46 +80,39 @@
         });
       });
 
-      if (state.v2 === "english" && state.v1 !== "aggressive") {
+      // Per-option main effects, generated from the rule data so the numbers
+      // shown here always match the scores (each nonzero effect + its note).
+      ModelData.VARIABLES.forEach(function (v) {
+        const opt = optMap[v.id + ":" + state[v.id]];
+        if (!opt) return;
+        const notes = opt.effectNotes || {};
+        const effects = [];
+        ModelData.INDICATORS.forEach(function (ind) {
+          const delta = opt.effects[ind.id] || 0;
+          if (delta === 0) return;
+          effects.push({
+            indicator: ind.id,
+            shortName: ind.shortName,
+            delta: delta,
+            note: notes[ind.id] || ""
+          });
+        });
         whyList.push({
           isInteraction: false,
-          text: "English-dominant training lowers Equity (−15) and Information Safety (−10), modeling local fairness risks for Taglish, Cebuano, and regional speakers when non-English training data are scarce."
+          isOption: true,
+          code: v.code,
+          title: opt.label,
+          effects: effects,
+          text: effects.length
+            ? ""
+            : "Reference option: no shift from baseline on any indicator."
         });
-      } else if (state.v2 === "multilingual") {
-        whyList.push({
-          isInteraction: false,
-          text: "Multilingual and local dialect training lifts Equity (+15) and Safety (+10), with a minor compute overhead (−5 Env. Sust.)."
-        });
-      }
+      });
 
-      if (state.v3 === "auto") {
-        whyList.push({
-          isInteraction: false,
-          text: "Fully automated moderation removes graphic-queue exposure (+15 Mod. Wellbeing, exposure-only) while eliminating human appeals (−15 Governance, −10 Equity). Job-displacement risk is outside I4."
-        });
-      } else if ((state.v3 === "appeals" || state.v3 === "proactive") && state.v4 !== "sor") {
+      if ((state.v3 === "appeals" || state.v3 === "proactive") && state.v4 !== "sor") {
         whyList.push({
           isInteraction: false,
           text: "Human review is active, but without a Factor-Level Statement of Reasons it remains vulnerable to automation bias and rubber-stamping (Interaction 2 does not trigger)."
-        });
-      }
-
-      if (state.v6 === "llm" && state.v1 !== "aggressive") {
-        whyList.push({
-          isInteraction: false,
-          text: "Always-On Multimodal LLMs lift Information Safety (+15) at a dominant ecological cost (−20 Env. Sust., reflecting Luccioni et al.'s 23.5× text-generation vs. classification energy ratio and Li et al.'s freshwater cooling footprint)."
-        });
-      } else if (state.v6 === "light") {
-        whyList.push({
-          isInteraction: false,
-          text: "Lightweight classifiers maximize energy restraint (+20 Env. Sust.) but miss complex multimodal misinformation and sarcasm (−10 Safety)."
-        });
-      }
-
-      if (state.v5 === "profiling" && state.v4 !== "opaque") {
-        whyList.push({
-          isInteraction: false,
-          text: "Network and behavioral profiling improves detection of coordinated deceptive networks (+15 Safety) while imposing a major privacy and RA 10173 proportionality cost (−15 Privacy & Speech)."
         });
       }
 
@@ -147,7 +141,7 @@
       if (state.v6 === "light") {
         whoList.push("The environment and power grid benefit from low-energy classification, while complex multimodal harm is harder to detect.");
       } else if (state.v6 === "hybrid") {
-        whoList.push("Hybrid triage limits heavy LLM calls to borderline cases, balancing compute restraint with contextual accuracy.");
+        whoList.push("Hybrid triage limits heavy LLM calls to uncertain cases, gaining contextual accuracy while the environment still absorbs the energy cost of every escalated call.");
       } else {
         whoList.push("The environment absorbs the highest electricity and evaporative cooling-water footprint to run always-on multimodal inference.");
       }

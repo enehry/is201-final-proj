@@ -33,13 +33,14 @@
   --primary-fg: #ffffff;
   --radius: 0px;
 
-  /* Indicator Pillar Accents */
-  --pillar-eq: #7b1113;
-  --pillar-gov: #18181b;
-  --pillar-env: #014421;
-  --pillar-mod: #92400e;
-  --pillar-saf: #14532d;
-  --pillar-priv: #3f3f46;
+  /* Indicator identity colors: color-blind-safe, no red/green, no good/bad
+     meaning. Each >= 3.8:1 against --bg and --surface. */
+  --pillar-eq: #2b7bd6;   /* blue */
+  --pillar-gov: #2a2f8f;  /* indigo */
+  --pillar-env: #7a6200;  /* gold */
+  --pillar-mod: #c76a00;  /* orange */
+  --pillar-saf: #a0267a;  /* magenta */
+  --pillar-priv: #5c3d1e; /* brown */
 
   --delta-up: var(--up-green);
   --delta-down: var(--up-maroon);
@@ -91,12 +92,12 @@
   --up-gold-accent: #d99b38;
   --up-gold-soft: #2c2519;
 
-  --pillar-eq: #c94a50;
-  --pillar-gov: #b4b4bc;
-  --pillar-env: #4ca372;
-  --pillar-mod: #d49442;
-  --pillar-saf: #3d8b5f;
-  --pillar-priv: #8c8c96;
+  --pillar-eq: #7fb8ff;   /* blue */
+  --pillar-gov: #8f9bff;  /* indigo */
+  --pillar-env: #ffe066;  /* gold */
+  --pillar-mod: #f08c2e;  /* orange */
+  --pillar-saf: #f27bb8;  /* magenta */
+  --pillar-priv: #b08a5a; /* brown */
 
   --ix-bg: #2c2519;
   --ix-border: #a67628;
@@ -1204,6 +1205,53 @@ p:last-child {
   margin-bottom: 3px;
 }
 
+/* Per-option effect breakdown with one-line notes (why scores changed) */
+.analysis-list li.opt-item strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.effect-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.analysis-list .effect-list li,
+.rm-effect-notes li {
+  padding: 2px 0;
+  border: 0;
+}
+
+.effect-delta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.effect-note {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.rm-effect-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rm-effect-notes li + li {
+  margin-top: 4px;
+}
+
+.ind-color-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  text-align: center;
+}
+
 .trade-summary {
   font-size: 13.5px;
   color: var(--ink);
@@ -1245,7 +1293,7 @@ p:last-child {
 }
 
 .rule-matrix-table {
-  min-width: 980px;
+  min-width: 1180px;
 }
 
 .interactions-table {
