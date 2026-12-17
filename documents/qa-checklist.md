@@ -24,12 +24,12 @@ Expected values below match the approved weights on `main` (see `CHANGELOG.md` f
 Open `simulator.html`, click each preset button, and confirm that the button is highlighted
 and the six scores match. Then open `simulator.html?preset=<id>` directly and check again.
 
-| Preset | URL id | I1 Eq | I2 Gov | I3 Env | I4 Mod | I5 Saf | I6 Priv | Interactions shown |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| Scenario A: Full Automation | `presetA` | 5 | 15 | 75 | 60 | 35 | 30 | Int 1 |
-| Scenario B: Maximum Safety | `presetB` | 65 | 30 | 15 | 20 | 100 | 5 | Int 3, Int 4, Int 5 |
-| Scenario C: Privacy & Due Process | `presetC` | 70 | 80 | 35 | 45 | 50 | 85 | Int 2 |
-| Reset Default | (none) | 40 | 55 | 50 | 45 | 40 | 65 | none |
+| Preset                            | URL id    | I1 Eq | I2 Gov | I3 Env | I4 Mod | I5 Saf | I6 Priv | Interactions shown  |
+| :-------------------------------- | :-------- | ----: | -----: | -----: | -----: | -----: | ------: | :------------------ |
+| Scenario A: Full Automation       | `presetA` |     5 |     15 |     75 |     60 |     35 |      30 | Int 1               |
+| Scenario B: Maximum Safety        | `presetB` |    65 |     30 |     15 |     20 |    100 |       5 | Int 3, Int 4, Int 5 |
+| Scenario C: Privacy & Due Process | `presetC` |    70 |     80 |     35 |     45 |     50 |      85 | Int 2               |
+| Reset Default                     | (none)    |    40 |     55 |     50 |     45 |     40 |      65 | none                |
 
 - [ ] Each preset matches the table.
 - [ ] "Reset Default" returns to the default row.
@@ -40,13 +40,13 @@ and the six scores match. Then open `simulator.html?preset=<id>` directly and ch
 Start from **Reset Default** (Balanced, English-Dominant, Appeals-Only, AI Disclosure,
 Content-Only, Hybrid). Change only what is listed, check the result, then reset.
 
-| Interaction | Change from default | Expect | Negative check (should NOT trigger) |
-| :--- | :--- | :--- | :--- |
-| Int 1 Compounded Dialect Censorship | V1 → Aggressive | Equity trace shows `−15 [Int 1]`; card in "Why Scores Changed" | V1 Aggressive + V2 Multilingual |
-| Int 2 Meaningful Human Oversight | V4 → Statement of Reasons + Audit | Governance trace shows `+10 [Int 2]` | V4 SoR + V3 Fully Automated |
-| Int 3 Proactive Queue Surge | V1 → Aggressive, V3 → Proactive | Mod. Wellbeing trace shows `−15 [Int 3]` | V3 Proactive + V1 Balanced |
-| Int 4 Opaque Behavioral Profiling Risk | V4 → Opaque, V5 → Network & Behavioral | Privacy trace shows `−10 [Int 4]` | V5 Profiling + V4 AI Disclosure |
-| Int 5 Multi-Pass Multimodal Compute Surge | V1 → Aggressive, V6 → Multimodal LLM | Env. Sust. trace shows `−10 [Int 5]` | V6 LLM + V1 Lenient |
+| Interaction                               | Change from default                    | Expect                                                         | Negative check (should NOT trigger) |
+| :---------------------------------------- | :------------------------------------- | :------------------------------------------------------------- | :---------------------------------- |
+| Int 1 Compounded Dialect Censorship       | V1 → Aggressive                        | Equity trace shows `−15 [Int 1]`; card in "Why Scores Changed" | V1 Aggressive + V2 Multilingual     |
+| Int 2 Meaningful Human Oversight          | V4 → Statement of Reasons + Audit      | Governance trace shows `+10 [Int 2]`                           | V4 SoR + V3 Fully Automated         |
+| Int 3 Proactive Queue Surge               | V1 → Aggressive, V3 → Proactive        | Mod. Wellbeing trace shows `−15 [Int 3]`                       | V3 Proactive + V1 Balanced          |
+| Int 4 Opaque Behavioral Profiling Risk    | V4 → Opaque, V5 → Network & Behavioral | Privacy trace shows `−10 [Int 4]`                              | V5 Profiling + V4 AI Disclosure     |
+| Int 5 Multi-Pass Multimodal Compute Surge | V1 → Aggressive, V6 → Multimodal LLM   | Env. Sust. trace shows `−10 [Int 5]`                           | V6 LLM + V1 Lenient                 |
 
 Note: any row that sets V1 → Aggressive also fires Int 1, because the default is English-Dominant.
 That is expected.
@@ -88,10 +88,8 @@ That is expected.
 
 ## 7. Placeholders still to fill (do not ship with these)
 
-| Placeholder | File | Section / location |
-| :--- | :--- | :--- |
-| Group name `[Group Name Placeholder]` | `index.html` | Hero aside "Project Team", panel header (around line 91) |
-| Member full names (Members 3–5) | `index.html` | "Project Team" member list (around lines 101–103) |
-| YouTube embed | `index.html` | "Recorded Presentation and Demo" → `.video-frame`. Replace the placeholder heading and caption with the commented `<iframe>` and set `YOUR_YOUTUBE_VIDEO_ID` (around lines 232–249) |
-| Who Did What names (Members 3–5) | `references.html` | "Who Did What" section table (around lines 403–418); roles and Nehry/James names are filled in |
-| AI-use rows `[TO FILL]` | `references.html` | "Declaration of AI Use" table. The previous ChatGPT / Gemini wording is kept in an HTML comment above the table for reference |
+| Placeholder                           | File              | Section / location                                                                                                                                                                  |
+| :------------------------------------ | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Group name `[Group Name Placeholder]` | `index.html`      | Hero aside "Project Team", panel header (around line 91)                                                                                                                            |
+| YouTube embed                         | `index.html`      | "Recorded Presentation and Demo" → `.video-frame`. Replace the placeholder heading and caption with the commented `<iframe>` and set `YOUR_YOUTUBE_VIDEO_ID` (around lines 232–249) |
+| AI-use rows `[TO FILL]`               | `references.html` | "Declaration of AI Use" table. The previous ChatGPT / Gemini wording is kept in an HTML comment above the table for reference                                                       |

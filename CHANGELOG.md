@@ -4,6 +4,13 @@ Project update log for the IS 201 AI Content Moderation Ethics Simulator.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-17
+
+### Changed
+
+- Added team member names (Brigida Balane, Fatima B. Villaremo, and Darlene E. Opena) to the Project Team list in `index.html` and the Who Did What table in `references.html`, replacing the remaining `[Member 3–5 Full Name]` placeholders.
+- Removed the completed member-name placeholder rows from `documents/qa-checklist.md`.
+
 ## [0.2.1] - 2026-12-10
 
 Merged `review/improvements` (James's PR, `2fe41e5`) into `main` with a follow-up pass resolving the open items from `PROPOSED_MODEL_CHANGES.md`. Of the 20 proposed model changes (`C1-C19` and `C2b`), 17 were accepted as-is, `C3` was kept with a verified citation (`Burrell, 2016`), `C14` was revised from `0` to `+5`, and `C19` neutral labels were refined into plain IS 201 wording.
