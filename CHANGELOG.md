@@ -4,6 +4,15 @@ Project update log for the IS 201 AI Content Moderation Ethics Simulator.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-19
+
+### Changed
+
+- Replaced `[Group Name Placeholder]` with `git push origin main` in `index.html` and expanded the Recorded Presentation outline from 4 items to 5 parts matching the team video assignments in `references.html`.
+- Replaced the `[TO FILL]` rows in the Declaration of AI Use table in `references.html` with a verified `Google Gemini` entry covering research expansion, variable-fit checking, and HTML/CSS/JS coding assistance while documenting team ownership of scope, primary research, final rules, and automated script verification.
+- Added non-visual accessibility attributes on the simulator (`aria-pressed` on `.preset-btn` buttons in `js/simulator-ui.js`; `aria-live="polite"` on `#whyList`, `#whoList`, and `#tradeSummary` in `simulator.html`) without changing visible copy or layout.
+- Synced the `README.md` reference count from `30` to `31`, corrected the Rule Matrix column comment in `css/styles.css` (`10-column` to `11-column`), and updated `documents/qa-checklist.md` to track the remaining YouTube embed and final teammate AI-use sign-off.
+
 ## [0.2.2] - 2026-12-17
 
 ### Changed

@@ -1562,7 +1562,7 @@ table.data-table th.num {
   }
 }
 
-/* Dense 10-column Rule Matrix & 7-column Interactions Table: Mobile/Tablet Card Grid */
+/* Dense 11-column Rule Matrix & 7-column Interactions Table: Mobile/Tablet Card Grid */
 @media (max-width: 860px) {
   .rule-matrix-table,
   .interactions-table {

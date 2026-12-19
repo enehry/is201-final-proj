@@ -72,6 +72,7 @@
       btn.dataset.presetId = p.id;
       btn.title = p.summary;
       btn.textContent = p.name;
+      btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", function () {
         state = cloneState(p.state);
         render();
@@ -562,7 +563,9 @@
     // Highlight active preset button if exact match
     document.querySelectorAll(".preset-btn").forEach(function (btn) {
       var p = Data.PRESETS.find(function (item) { return item.id === btn.dataset.presetId; });
-      btn.classList.toggle("active-preset", Boolean(p && statesEqual(state, p.state)));
+      var isActive = Boolean(p && statesEqual(state, p.state));
+      btn.classList.toggle("active-preset", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
 
     var result = Engine.evaluate(state);

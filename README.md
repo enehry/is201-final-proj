@@ -15,7 +15,7 @@ This repository contains a rule-based Ethics Simulator built in plain HTML, CSS,
 1. **[index.html](./index.html) (Home):** Project overview, team details, Philippine and Southeast Asian context, affected stakeholders, and recorded presentation embed.
 2. **[simulator.html](./simulator.html) (Interactive Simulator):** Six decision variables (`324` total configurations), three contrasting presets, six independent `0–100` consequence indicators with a live six-axis SVG radar chart, inline arithmetic traces, a live bottom score dock on mobile/tablet viewports, triggered interaction alerts, stakeholder analysis, and dynamic mapping to four ethical lenses (Consequentialism, Deontology, Virtue Ethics, and Justice & Fairness).
 3. **[model.html](./model.html) (How the Model Works):** Evidence-Informed Hypothetical Scoring Framework, filterable 16-rule main-effect matrix, all five variable interactions with explicit workflow mechanisms, worked scenarios (Presets A, B, and C), 324-combination range summary, and model-wide assumptions and limitations.
-4. **[references.html](./references.html) (References & Info):** Complete APA 7 bibliography (`30` verified academic, testimony, statutory, and governance references with links/DOIs), Declaration of AI Use, and Who Did What contribution table.
+4. **[references.html](./references.html) (References & Info):** Complete APA 7 bibliography (`31` verified academic, testimony, statutory, and governance references with links/DOIs), Declaration of AI Use, and Who Did What contribution table.
 
 ## Model Summary
 

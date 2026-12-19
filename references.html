@@ -306,37 +306,6 @@
           </p>
         </div>
 
-        <!-- TO FILL: one row per AI tool actually used. Do not list tools that were not used.
-             Previous wording of this table, kept for the group to reuse or correct:
-
-              <tr>
-                <td data-label="AI Tool Used"><strong>ChatGPT</strong></td>
-                <td data-label="Specific Tasks Assisted">
-                  Initial topic research, brainstorming scenario angles, and exploring candidate decision variables,
-                  consequence indicators, and ethical framing for Philippine and Southeast Asian content moderation.
-                </td>
-                <td data-label="Human Verification &amp; Validation">
-                  All research outputs were checked claim by claim against primary academic papers, verified DOIs,
-                  empirical figures, platform reports, and official legal texts (RA 10173, RA 10175, RA 8293, EU DSA, EU
-                  AI Act) before being manually edited and added. Group members independently finalized all ethical
-                  analyses, decision rules, tier weights, interaction logic, and trade-off justifications.
-                </td>
-              </tr>
-              <tr>
-                <td data-label="AI Tool Used"><strong>Gemini (Antigravity Coding Assistant)</strong></td>
-                <td data-label="Specific Tasks Assisted">
-                  Agentic coding assistance to complete specific vanilla HTML, CSS, and JavaScript components, format
-                  documentation in <code>documents/</code>, and run arithmetic validation across all 324 model
-                  configurations.
-                </td>
-                <td data-label="Human Verification &amp; Validation">
-                  Group members developed the overall site structure, visual design, and scoring model
-                  specification, then reviewed and tested all generated code and formatted documents. The team verified
-                  UI behavior, layout, and live simulator outputs against Worked Examples A, B, and C.
-                </td>
-              </tr>
-            
-        -->
         <div class="table-wrap">
           <table class="data-table responsive-stack">
             <thead>
@@ -348,19 +317,20 @@
             </thead>
             <tbody>
               <tr>
-                <td data-label="Tool"><strong>[TO FILL: tool name and version]</strong></td>
-                <td data-label="Used for">[TO FILL: specific tasks]</td>
-                <td data-label="How the group verified it">[TO FILL: who checked what, and against which source]</td>
-              </tr>
-              <tr>
-                <td data-label="Tool"><strong>[TO FILL: tool name and version]</strong></td>
-                <td data-label="Used for">[TO FILL: specific tasks]</td>
-                <td data-label="How the group verified it">[TO FILL: who checked what, and against which source]</td>
-              </tr>
-              <tr>
-                <td data-label="Tool"><strong>[TO FILL: tool name and version]</strong></td>
-                <td data-label="Used for">[TO FILL: specific tasks]</td>
-                <td data-label="How the group verified it">[TO FILL: who checked what, and against which source]</td>
+                <td data-label="Tool"><strong>Google Gemini</strong></td>
+                <td data-label="Used for">
+                  Expanding on the group's research notes, checking whether the group's researched decision variables
+                  and trade-offs fit the model structure, and coding assistance on vanilla HTML, CSS, and JavaScript
+                  components.
+                </td>
+                <td data-label="How the group verified it">
+                  Group members selected the Philippine and Southeast Asian content moderation scope, gathered and
+                  verified all primary studies, platform reports, and statutes (RA 10173, RA 10175, RA 8293, EU DSA, EU
+                  AI Act) against original sources and DOIs, and decided all final rules, tier weights, interactions, and
+                  4-page content. The team reviewed every code and text diff and verified model arithmetic, preset
+                  outputs, and citation parity via <code>scripts/audit-model.mjs</code>,
+                  <code>scripts/check-refs.mjs</code>, and browser checks against Worked Scenarios A, B, and C.
+                </td>
               </tr>
             </tbody>
           </table>
