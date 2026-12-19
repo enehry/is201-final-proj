@@ -4,6 +4,13 @@ Project update log for the IS 201 AI Content Moderation Ethics Simulator.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-19
+
+### Changed
+
+- Embedded the recorded YouTube presentation (`c09Om0Bgxds`) in `index.html`, replacing the pending-upload placeholder, and removed the completed placeholder row from `documents/qa-checklist.md`.
+- Updated `Darlene E. Opena` to `Darlene E. Opeña` in `index.html` and `references.html`.
+
 ## [0.2.3] - 2026-12-19
 
 ### Changed

@@ -18,7 +18,7 @@ Expected values below match the approved weights on `main` (see `CHANGELOG.md` f
 - [x] Raw `NEEDS SOURCE` labels removed from `js/model-data.js` and `model.html` (C3 cited to Burrell, 2016; remaining unbenchmarked estimates labeled as modeling assumptions).
 - [x] `documents/model-rules-and-evidence.md` and `documents/research-brief.md` synced with `js/model-data.js` weights, `Int 4 (-10)`, preset names, worked examples, and `50` highest-minimum proof.
 - [x] `PROPOSED_MODEL_CHANGES.md` retired into `CHANGELOG.md`; checklist standardized as `documents/qa-checklist.md`.
-- [x] Group name (`git push origin main`), 5-part presentation outline (`index.html`), Declaration of AI Use rows (`references.html`), `README.md` reference count (`31`), and simulator ARIA attributes (`aria-pressed` on preset buttons, `aria-live="polite"` on dynamic explanation containers) updated and verified.
+- [x] Group name (`git push origin main`), 5-part presentation outline (`index.html`), YouTube presentation embed (`c09Om0Bgxds`), Declaration of AI Use row (`references.html`), `README.md` reference count (`31`), and simulator ARIA attributes (`aria-pressed` on preset buttons, `aria-live="polite"` on dynamic explanation containers) updated and verified.
 
 ## 1. Presets load
 
@@ -87,9 +87,8 @@ That is expected.
 - [ ] DevTools console shows no errors on any of the 4 pages.
 - [ ] Theme toggle switches and persists across pages.
 
-## 7. Placeholders and Pre-Submission Sign-Off Still Remaining
+## 7. Pre-Submission Sign-Off Still Remaining
 
 | Item | File | Section / location |
 | :--- | :--- | :--- |
-| YouTube embed (`YOUR_YOUTUBE_VIDEO_ID`) | `index.html` | "Recorded Presentation and Demo" → `.video-frame`. Replace the pending-upload heading and caption with the commented `<iframe>` and set the final YouTube video ID (around lines 232–249). |
 | Confirm AI-use rows with teammates | `references.html` | "Declaration of AI Use" table currently lists `Google Gemini`. Confirm with teammates before submission whether any additional AI tool should be added. |
